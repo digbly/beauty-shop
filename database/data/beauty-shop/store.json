@@ -1,0 +1,1376 @@
+{
+  "settings": {
+    "sitename": "Mornbloom",
+    "multiple_language": "prefix",
+    "language": "en",
+    "ecommerce_base_currency": "USD",
+    "translations": {
+      "en": {
+        "title": "Mornbloom",
+        "description": "Gentle skincare and bath goods."
+      },
+      "vi": {
+        "title": "Mornbloom",
+        "description": "Mỹ phẩm chăm sóc da và đồ tắm dịu nhẹ."
+      }
+    }
+  },
+  "theme_settings": {
+    "email": "hello@example.com",
+    "home_widgets": "0",
+    "hot_product_slugs": "calendula-facial-oil,rosemary-scalp-oil,coconut-body-butter,mineral-bath-salts,kiwi-seed-face-oil,rose-soap-cubes,jar-candle,everyday-brush-set"
+  },
+  "categories": [
+    {
+      "slug": "face-care",
+      "parent": null,
+      "position": 0,
+      "translations": {
+        "en": {
+          "name": "Face care",
+          "slug": "face-care",
+          "description": "Light oils and essences for a short daily routine."
+        },
+        "vi": {
+          "name": "Chăm sóc da mặt",
+          "slug": "cham-soc-da-mat",
+          "description": "Dầu dưỡng và tinh chất nhẹ cho chu trình hằng ngày."
+        }
+      }
+    },
+    {
+      "slug": "body-care",
+      "parent": null,
+      "position": 1,
+      "translations": {
+        "en": {
+          "name": "Body care",
+          "slug": "body-care",
+          "description": "Butters, balms and creams for soft skin."
+        },
+        "vi": {
+          "name": "Dưỡng thể",
+          "slug": "duong-the",
+          "description": "Bơ dưỡng, sáp và kem cho làn da mềm mại."
+        }
+      }
+    },
+    {
+      "slug": "soap-and-hair",
+      "parent": null,
+      "position": 2,
+      "translations": {
+        "en": {
+          "name": "Soap & hair",
+          "slug": "soap-and-hair",
+          "description": "Solid bars and scalp oil."
+        },
+        "vi": {
+          "name": "Xà phòng & tóc",
+          "slug": "xa-phong-va-toc",
+          "description": "Xà phòng bánh và dầu dưỡng da đầu."
+        }
+      }
+    },
+    {
+      "slug": "bath-and-spa",
+      "parent": null,
+      "position": 3,
+      "translations": {
+        "en": {
+          "name": "Bath & spa",
+          "slug": "bath-and-spa",
+          "description": "Salts, towels and little things for unhurried evenings."
+        },
+        "vi": {
+          "name": "Tắm & spa",
+          "slug": "tam-va-spa",
+          "description": "Muối tắm, khăn và những món nhỏ cho buổi tối thư thả."
+        }
+      }
+    },
+    {
+      "slug": "beauty-tools",
+      "parent": null,
+      "position": 4,
+      "translations": {
+        "en": {
+          "name": "Beauty tools",
+          "slug": "beauty-tools",
+          "description": "Brushes, palettes and scrubbers."
+        },
+        "vi": {
+          "name": "Dụng cụ làm đẹp",
+          "slug": "dung-cu-lam-dep",
+          "description": "Cọ, bảng màu và dụng cụ tắm."
+        }
+      }
+    }
+  ],
+  "products": [
+    {
+      "slug": "calendula-facial-oil",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/calendula-facial-oil.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "face-care"
+      ],
+      "translations": {
+        "en": {
+          "name": "Calendula facial oil",
+          "slug": "calendula-facial-oil",
+          "description": "A light golden oil infused with calendula petals, for the last step of the evening.",
+          "content": "<p>A light golden oil infused with calendula petals, for the last step of the evening.</p><h3>Size</h3><p>30 ml</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Dầu dưỡng mặt cúc xu xi",
+          "slug": "dau-duong-mat-cuc-xu-xi",
+          "description": "Dầu vàng nhẹ ngâm cánh cúc xu xi, dùng ở bước cuối buổi tối.",
+          "content": "<p>Dầu vàng nhẹ ngâm cánh cúc xu xi, dùng ở bước cuối buổi tối.</p><h3>Quy cách</h3><p>30 ml</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-01",
+          "options": {},
+          "price": 2400,
+          "compare_at_price": 2800,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "kiwi-seed-face-oil",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/kiwi-seed-face-oil.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "face-care"
+      ],
+      "translations": {
+        "en": {
+          "name": "Kiwi seed face oil",
+          "slug": "kiwi-seed-face-oil",
+          "description": "A fast-absorbing seed oil with a fresh green tint.",
+          "content": "<p>A fast-absorbing seed oil with a fresh green tint.</p><h3>Size</h3><p>30 ml</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Dầu dưỡng hạt kiwi",
+          "slug": "dau-hat-kiwi",
+          "description": "Dầu hạt thấm nhanh, màu xanh tươi.",
+          "content": "<p>Dầu hạt thấm nhanh, màu xanh tươi.</p><h3>Quy cách</h3><p>30 ml</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-02",
+          "options": {},
+          "price": 2600,
+          "compare_at_price": null,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "botanical-essence-duo",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/botanical-essence-duo.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "face-care"
+      ],
+      "translations": {
+        "en": {
+          "name": "Botanical essence duo",
+          "slug": "botanical-essence-duo",
+          "description": "Two small corked vials of watery essence, sized for travel.",
+          "content": "<p>Two small corked vials of watery essence, sized for travel.</p><h3>Size</h3><p>2 x 15 ml</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Bộ đôi tinh chất thảo mộc",
+          "slug": "bo-doi-tinh-chat-thao-moc",
+          "description": "Hai lọ nhỏ tinh chất lỏng, tiện mang theo.",
+          "content": "<p>Hai lọ nhỏ tinh chất lỏng, tiện mang theo.</p><h3>Quy cách</h3><p>2 x 15 ml</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-03",
+          "options": {},
+          "price": 1900,
+          "compare_at_price": 2200,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "coconut-body-butter",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/coconut-body-butter.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "body-care"
+      ],
+      "translations": {
+        "en": {
+          "name": "Coconut body butter",
+          "slug": "coconut-body-butter",
+          "description": "A dense coconut butter that melts on warm skin.",
+          "content": "<p>A dense coconut butter that melts on warm skin.</p><h3>Size</h3><p>120 ml</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Bơ dưỡng thể dừa",
+          "slug": "bo-duong-the-dua",
+          "description": "Bơ dừa đặc, tan trên da ấm.",
+          "content": "<p>Bơ dừa đặc, tan trên da ấm.</p><h3>Quy cách</h3><p>120 ml</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-04",
+          "options": {},
+          "price": 1800,
+          "compare_at_price": null,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "whipped-coconut-balm",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/whipped-coconut-balm.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "body-care"
+      ],
+      "translations": {
+        "en": {
+          "name": "Whipped coconut balm",
+          "slug": "whipped-coconut-balm",
+          "description": "Airy coconut balm with a small wooden scoop.",
+          "content": "<p>Airy coconut balm with a small wooden scoop.</p><h3>Size</h3><p>100 ml</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Sáp dừa đánh bông",
+          "slug": "sap-dua-danh-bong",
+          "description": "Sáp dừa xốp nhẹ, kèm muỗng gỗ nhỏ.",
+          "content": "<p>Sáp dừa xốp nhẹ, kèm muỗng gỗ nhỏ.</p><h3>Quy cách</h3><p>100 ml</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-05",
+          "options": {},
+          "price": 1600,
+          "compare_at_price": 1900,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "cream-deodorant",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/cream-deodorant.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "body-care"
+      ],
+      "translations": {
+        "en": {
+          "name": "Cream deodorant",
+          "slug": "cream-deodorant",
+          "description": "A smooth cream deodorant applied with a spatula.",
+          "content": "<p>A smooth cream deodorant applied with a spatula.</p><h3>Size</h3><p>50 ml</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Kem khử mùi",
+          "slug": "kem-khu-mui",
+          "description": "Kem khử mùi mịn, lấy bằng que.",
+          "content": "<p>Kem khử mùi mịn, lấy bằng que.</p><h3>Quy cách</h3><p>50 ml</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-06",
+          "options": {},
+          "price": 1200,
+          "compare_at_price": null,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "goat-milk-shampoo-bar",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/goat-milk-shampoo-bar.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "soap-and-hair"
+      ],
+      "translations": {
+        "en": {
+          "name": "Goat milk shampoo bar",
+          "slug": "goat-milk-shampoo-bar",
+          "description": "A solid bar that lathers into a creamy wash.",
+          "content": "<p>A solid bar that lathers into a creamy wash.</p><h3>Size</h3><p>90 g</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Dầu gội bánh sữa dê",
+          "slug": "dau-goi-banh-sua-de",
+          "description": "Bánh gội tạo bọt mịn như kem.",
+          "content": "<p>Bánh gội tạo bọt mịn như kem.</p><h3>Quy cách</h3><p>90 g</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-07",
+          "options": {},
+          "price": 1100,
+          "compare_at_price": 1400,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "rosemary-scalp-oil",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/rosemary-scalp-oil.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "soap-and-hair"
+      ],
+      "translations": {
+        "en": {
+          "name": "Rosemary scalp oil",
+          "slug": "rosemary-scalp-oil",
+          "description": "Rosemary-scented oil in an amber dropper bottle.",
+          "content": "<p>Rosemary-scented oil in an amber dropper bottle.</p><h3>Size</h3><p>60 ml</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Dầu hương thảo dưỡng da đầu",
+          "slug": "dau-huong-thao-duong-da-dau",
+          "description": "Dầu thơm hương thảo trong chai nâu có ống nhỏ giọt.",
+          "content": "<p>Dầu thơm hương thảo trong chai nâu có ống nhỏ giọt.</p><h3>Quy cách</h3><p>60 ml</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-08",
+          "options": {},
+          "price": 1700,
+          "compare_at_price": null,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "coffee-swirl-soap",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/coffee-swirl-soap.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "soap-and-hair"
+      ],
+      "translations": {
+        "en": {
+          "name": "Coffee swirl soap",
+          "slug": "coffee-swirl-soap",
+          "description": "A two-tone handmade bar with a coffee-brown layer.",
+          "content": "<p>A two-tone handmade bar with a coffee-brown layer.</p><h3>Size</h3><p>100 g</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Xà phòng vân cà phê",
+          "slug": "xa-phong-van-ca-phe",
+          "description": "Bánh xà phòng thủ công hai màu với lớp nâu cà phê.",
+          "content": "<p>Bánh xà phòng thủ công hai màu với lớp nâu cà phê.</p><h3>Quy cách</h3><p>100 g</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-09",
+          "options": {},
+          "price": 900,
+          "compare_at_price": null,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "rose-soap-cubes",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/rose-soap-cubes.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "soap-and-hair"
+      ],
+      "translations": {
+        "en": {
+          "name": "Rose soap cubes",
+          "slug": "rose-soap-cubes",
+          "description": "Hand-cut pink cubes with a soft rose scent.",
+          "content": "<p>Hand-cut pink cubes with a soft rose scent.</p><h3>Size</h3><p>3 x 60 g</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Xà phòng khối hoa hồng",
+          "slug": "xa-phong-hoa-hong",
+          "description": "Khối hồng cắt tay, hương hoa hồng dịu.",
+          "content": "<p>Khối hồng cắt tay, hương hoa hồng dịu.</p><h3>Quy cách</h3><p>3 x 60 g</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-10",
+          "options": {},
+          "price": 1000,
+          "compare_at_price": 1300,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "mineral-bath-salts",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/mineral-bath-salts.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "bath-and-spa"
+      ],
+      "translations": {
+        "en": {
+          "name": "Mineral bath salts",
+          "slug": "mineral-bath-salts",
+          "description": "Coarse blue and amber crystals for a slow soak.",
+          "content": "<p>Coarse blue and amber crystals for a slow soak.</p><h3>Size</h3><p>250 g</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Muối tắm khoáng",
+          "slug": "muoi-tam-khoang",
+          "description": "Tinh thể xanh và hổ phách cho buổi ngâm thư giãn.",
+          "content": "<p>Tinh thể xanh và hổ phách cho buổi ngâm thư giãn.</p><h3>Quy cách</h3><p>250 g</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-11",
+          "options": {},
+          "price": 1500,
+          "compare_at_price": 1800,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "fizzing-bath-bomb",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/fizzing-bath-bomb.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "bath-and-spa"
+      ],
+      "translations": {
+        "en": {
+          "name": "Fizzing bath bomb",
+          "slug": "fizzing-bath-bomb",
+          "description": "One large fizzing ball, white with a blue swirl.",
+          "content": "<p>One large fizzing ball, white with a blue swirl.</p><h3>Size</h3><p>120 g</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Bom tắm sủi bọt",
+          "slug": "bom-tam-sui-bot",
+          "description": "Viên sủi lớn màu trắng vân xanh.",
+          "content": "<p>Viên sủi lớn màu trắng vân xanh.</p><h3>Quy cách</h3><p>120 g</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-12",
+          "options": {},
+          "price": 700,
+          "compare_at_price": null,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "jar-candle",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/jar-candle.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "bath-and-spa"
+      ],
+      "translations": {
+        "en": {
+          "name": "Wood wick jar candle",
+          "slug": "jar-candle",
+          "description": "A pale jar candle with a wooden wick and metal lid.",
+          "content": "<p>A pale jar candle with a wooden wick and metal lid.</p><h3>Size</h3><p>180 g</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Nến hũ bấc gỗ",
+          "slug": "nen-hu-bac-go",
+          "description": "Nến hũ màu nhạt, bấc gỗ, nắp kim loại.",
+          "content": "<p>Nến hũ màu nhạt, bấc gỗ, nắp kim loại.</p><h3>Quy cách</h3><p>180 g</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-13",
+          "options": {},
+          "price": 1800,
+          "compare_at_price": 2200,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "dried-lavender-bundle",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/dried-lavender-bundle.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "bath-and-spa"
+      ],
+      "translations": {
+        "en": {
+          "name": "Dried lavender bundle",
+          "slug": "dried-lavender-bundle",
+          "description": "A tied bunch for the bathroom shelf or linen drawer.",
+          "content": "<p>A tied bunch for the bathroom shelf or linen drawer.</p><h3>Size</h3><p>1 bunch</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Bó oải hương khô",
+          "slug": "bo-oai-huong-kho",
+          "description": "Bó hoa buộc sẵn cho kệ phòng tắm hay ngăn tủ vải.",
+          "content": "<p>Bó hoa buộc sẵn cho kệ phòng tắm hay ngăn tủ vải.</p><h3>Quy cách</h3><p>1 bunch</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-14",
+          "options": {},
+          "price": 800,
+          "compare_at_price": null,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "cotton-spa-towels",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/cotton-spa-towels.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "bath-and-spa"
+      ],
+      "translations": {
+        "en": {
+          "name": "Cotton towel set",
+          "slug": "cotton-spa-towels",
+          "description": "White cotton towels in two sizes.",
+          "content": "<p>White cotton towels in two sizes.</p><h3>Size</h3><p>Set of 4</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Bộ khăn cotton",
+          "slug": "bo-khan-cotton",
+          "description": "Khăn cotton trắng hai kích cỡ.",
+          "content": "<p>Khăn cotton trắng hai kích cỡ.</p><h3>Quy cách</h3><p>Set of 4</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-15",
+          "options": {},
+          "price": 3200,
+          "compare_at_price": 3900,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "loofah-scrubber",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/loofah-scrubber.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "beauty-tools"
+      ],
+      "translations": {
+        "en": {
+          "name": "Natural loofah scrubber",
+          "slug": "loofah-scrubber",
+          "description": "A plant-fibre scrubber with a hanging loop.",
+          "content": "<p>A plant-fibre scrubber with a hanging loop.</p><h3>Size</h3><p>1 piece</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Xơ mướp tắm",
+          "slug": "xo-muop-tam",
+          "description": "Dụng cụ chà từ xơ thực vật, có dây treo.",
+          "content": "<p>Dụng cụ chà từ xơ thực vật, có dây treo.</p><h3>Quy cách</h3><p>1 piece</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-16",
+          "options": {},
+          "price": 600,
+          "compare_at_price": null,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "mesh-bath-pouf",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/mesh-bath-pouf.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "beauty-tools"
+      ],
+      "translations": {
+        "en": {
+          "name": "Soft mesh bath pouf",
+          "slug": "mesh-bath-pouf",
+          "description": "A lilac mesh pouf that builds plenty of foam.",
+          "content": "<p>A lilac mesh pouf that builds plenty of foam.</p><h3>Size</h3><p>1 piece</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Bông tắm lưới",
+          "slug": "bong-tam-luoi",
+          "description": "Bông lưới màu tím, tạo nhiều bọt.",
+          "content": "<p>Bông lưới màu tím, tạo nhiều bọt.</p><h3>Quy cách</h3><p>1 piece</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-17",
+          "options": {},
+          "price": 500,
+          "compare_at_price": null,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "eyeshadow-palette",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/eyeshadow-palette.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "beauty-tools"
+      ],
+      "translations": {
+        "en": {
+          "name": "Shimmer eyeshadow palette",
+          "slug": "eyeshadow-palette",
+          "description": "Nine shimmer shades with a double-ended applicator.",
+          "content": "<p>Nine shimmer shades with a double-ended applicator.</p><h3>Size</h3><p>9 shades</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Bảng phấn mắt nhũ",
+          "slug": "bang-phan-mat-nhu",
+          "description": "Chín màu nhũ kèm cọ hai đầu.",
+          "content": "<p>Chín màu nhũ kèm cọ hai đầu.</p><h3>Quy cách</h3><p>9 shades</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-18",
+          "options": {},
+          "price": 2200,
+          "compare_at_price": 2600,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "everyday-brush-set",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/everyday-brush-set.jpg"
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "categories": [
+        "beauty-tools"
+      ],
+      "translations": {
+        "en": {
+          "name": "Everyday brush set",
+          "slug": "everyday-brush-set",
+          "description": "Brushes and tools for a quick daily face.",
+          "content": "<p>Brushes and tools for a quick daily face.</p><h3>Size</h3><p>7 pieces</p><h3>Note</h3><p>This is demonstration content. Replace it with your own ingredients, directions and warnings.</p>"
+        },
+        "vi": {
+          "name": "Bộ cọ trang điểm",
+          "slug": "bo-co-trang-diem",
+          "description": "Cọ và dụng cụ cho lớp trang điểm nhanh hằng ngày.",
+          "content": "<p>Cọ và dụng cụ cho lớp trang điểm nhanh hằng ngày.</p><h3>Quy cách</h3><p>7 pieces</p><h3>Lưu ý</h3><p>Đây là nội dung minh họa. Hãy thay bằng thành phần, cách dùng và cảnh báo của bạn.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "MB-19",
+          "options": {},
+          "price": 2900,
+          "compare_at_price": null,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    }
+  ],
+  "coupons": [
+    {
+      "code": "BLOOM10",
+      "type": "percent",
+      "value": 10,
+      "min_subtotal": 3000,
+      "max_discount": null,
+      "usage_limit": null,
+      "per_user_limit": null,
+      "free_shipping": false,
+      "auto_apply": false,
+      "stackable": false,
+      "is_active": true,
+      "expires_in_days": 90
+    }
+  ],
+  "payment_methods": [
+    {
+      "driver": "cod",
+      "config": {},
+      "is_active": true,
+      "position": 0,
+      "translations": {
+        "en": {
+          "name": "Cash on delivery",
+          "instructions": "Pay in cash when your parcel arrives."
+        },
+        "vi": {
+          "name": "Thanh toán khi nhận hàng",
+          "instructions": "Thanh toán tiền mặt khi nhận hàng."
+        }
+      }
+    },
+    {
+      "driver": "bank_transfer",
+      "config": {},
+      "is_active": true,
+      "position": 1,
+      "translations": {
+        "en": {
+          "name": "Bank transfer",
+          "instructions": "Transfer the total and use your order number as the reference."
+        },
+        "vi": {
+          "name": "Chuyển khoản ngân hàng",
+          "instructions": "Chuyển khoản tổng tiền, ghi mã đơn hàng ở nội dung."
+        }
+      }
+    }
+  ],
+  "shipping_zones": [
+    {
+      "name": "Vietnam",
+      "countries": [
+        "VN"
+      ],
+      "regions": null,
+      "is_active": true,
+      "position": 0,
+      "rates": [
+        {
+          "name": "Standard delivery",
+          "type": "flat",
+          "price": 300,
+          "min_subtotal": null,
+          "max_subtotal": null,
+          "is_active": true,
+          "position": 0
+        },
+        {
+          "name": "Free delivery (orders over $60)",
+          "type": "flat",
+          "price": 0,
+          "min_subtotal": 6000,
+          "max_subtotal": null,
+          "is_active": true,
+          "position": 1
+        }
+      ]
+    },
+    {
+      "name": "International",
+      "countries": [
+        "US",
+        "GB",
+        "AU",
+        "SG",
+        "JP"
+      ],
+      "regions": null,
+      "is_active": true,
+      "position": 1,
+      "rates": [
+        {
+          "name": "Standard delivery",
+          "type": "flat",
+          "price": 1200,
+          "min_subtotal": null,
+          "max_subtotal": null,
+          "is_active": true,
+          "position": 0
+        },
+        {
+          "name": "Free delivery (orders over $60)",
+          "type": "flat",
+          "price": 0,
+          "min_subtotal": 6000,
+          "max_subtotal": null,
+          "is_active": true,
+          "position": 1
+        }
+      ]
+    }
+  ],
+  "blog_categories": [
+    {
+      "slug": "journal",
+      "translations": {
+        "en": {
+          "name": "Journal",
+          "slug": "journal",
+          "description": "Short notes on gentle routines."
+        },
+        "vi": {
+          "name": "Cẩm nang",
+          "slug": "cam-nang",
+          "description": "Ghi chép ngắn về thói quen chăm sóc nhẹ nhàng."
+        }
+      }
+    }
+  ],
+  "posts": [
+    {
+      "slug": "evening-ritual",
+      "image": "journal/evening-ritual.jpg",
+      "views": 90,
+      "categories": [
+        "journal"
+      ],
+      "translations": {
+        "en": {
+          "title": "A five minute evening ritual",
+          "slug": "evening-ritual",
+          "description": "Cleanse, pat dry, press in a few drops of oil and stop there.",
+          "content": "<p>Cleanse, pat dry, press in a few drops of oil and stop there.</p><p>A routine you will keep beats a long one you will skip. Patch test anything new before using it on your face.</p>"
+        },
+        "vi": {
+          "title": "Năm phút chăm da buổi tối",
+          "slug": "nghi-thuc-buoi-toi",
+          "description": "Làm sạch, thấm khô, vỗ vài giọt dầu rồi dừng lại.",
+          "content": "<p>Làm sạch, thấm khô, vỗ vài giọt dầu rồi dừng lại.</p><p>Chu trình bạn duy trì được tốt hơn chu trình dài mà bạn bỏ dở. Hãy thử trước sản phẩm mới trên vùng da nhỏ.</p>"
+        }
+      }
+    },
+    {
+      "slug": "spa-corner-at-home",
+      "image": "journal/spa-corner-at-home.jpg",
+      "views": 60,
+      "categories": [
+        "journal"
+      ],
+      "translations": {
+        "en": {
+          "title": "Make a spa corner at home",
+          "slug": "spa-corner-at-home",
+          "description": "A towel, a candle and a bowl of salts are enough to mark the end of the day.",
+          "content": "<p>A towel, a candle and a bowl of salts are enough to mark the end of the day.</p><p>Keep the corner small and easy to clear. Never leave a lit candle unattended.</p>"
+        },
+        "vi": {
+          "title": "Tạo góc spa tại nhà",
+          "slug": "goc-spa-tai-nha",
+          "description": "Một chiếc khăn, ngọn nến và bát muối tắm là đủ để khép lại một ngày.",
+          "content": "<p>Một chiếc khăn, ngọn nến và bát muối tắm là đủ để khép lại một ngày.</p><p>Giữ góc nhỏ gọn và dễ dọn. Không để nến cháy khi không có người.</p>"
+        }
+      }
+    },
+    {
+      "slug": "storing-handmade-soap",
+      "image": "journal/storing-handmade-soap.jpg",
+      "views": 40,
+      "categories": [
+        "journal"
+      ],
+      "translations": {
+        "en": {
+          "title": "How to store handmade soap",
+          "slug": "storing-handmade-soap",
+          "description": "Let each bar drain and dry between uses so it lasts longer.",
+          "content": "<p>Let each bar drain and dry between uses so it lasts longer.</p><p>A slotted dish and a shelf away from the shower spray do most of the work.</p>"
+        },
+        "vi": {
+          "title": "Cách bảo quản xà phòng thủ công",
+          "slug": "bao-quan-xa-phong",
+          "description": "Để bánh xà phòng ráo và khô giữa các lần dùng để dùng được lâu hơn.",
+          "content": "<p>Để bánh xà phòng ráo và khô giữa các lần dùng để dùng được lâu hơn.</p><p>Khay có khe thoát nước và kệ tránh tia nước là đủ.</p>"
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "status": "published",
+      "template": "landing",
+      "translations": {
+        "en": {
+          "title": "Home",
+          "slug": "home",
+          "description": "Gentle skincare and bath goods.",
+          "content": null
+        },
+        "vi": {
+          "title": "Trang chủ",
+          "slug": "trang-chu",
+          "description": "Mỹ phẩm chăm sóc da và đồ tắm dịu nhẹ.",
+          "content": null
+        }
+      },
+      "blocks": [
+        {
+          "block": "hero",
+          "container": "content",
+          "display_order": 1,
+          "data": {},
+          "translations": {
+            "en": {
+              "label": null,
+              "fields": {}
+            },
+            "vi": {
+              "label": null,
+              "fields": {}
+            }
+          }
+        },
+        {
+          "block": "policies",
+          "container": "content",
+          "display_order": 2,
+          "data": {},
+          "translations": {
+            "en": {
+              "label": null,
+              "fields": {}
+            },
+            "vi": {
+              "label": null,
+              "fields": {}
+            }
+          }
+        },
+        {
+          "block": "hot_products",
+          "container": "content",
+          "display_order": 3,
+          "data": {},
+          "translations": {
+            "en": {
+              "label": null,
+              "fields": {}
+            },
+            "vi": {
+              "label": null,
+              "fields": {}
+            }
+          }
+        },
+        {
+          "block": "product_tabs",
+          "container": "content",
+          "display_order": 4,
+          "data": {},
+          "translations": {
+            "en": {
+              "label": null,
+              "fields": {}
+            },
+            "vi": {
+              "label": null,
+              "fields": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "About us",
+          "slug": "about",
+          "description": "Mornbloom is an invented demonstration shop for gentle skincare and bath goods. Replace this page with your own story.",
+          "content": "<p>Mornbloom is an invented demonstration shop for gentle skincare and bath goods. Replace this page with your own story.</p>"
+        },
+        "vi": {
+          "title": "Giới thiệu",
+          "slug": "gioi-thieu",
+          "description": "Mornbloom là cửa hàng minh họa (không có thật) bán đồ chăm sóc da và đồ tắm. Hãy thay trang này bằng câu chuyện của bạn.",
+          "content": "<p>Mornbloom là cửa hàng minh họa (không có thật) bán đồ chăm sóc da và đồ tắm. Hãy thay trang này bằng câu chuyện của bạn.</p>"
+        }
+      }
+    },
+    {
+      "slug": "shipping-and-returns",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "Shipping & returns",
+          "slug": "shipping-and-returns",
+          "description": "Orders over $60 ship free. Unopened items can be returned within 30 days.",
+          "content": "<p>Orders over $60 ship free. Unopened items can be returned within 30 days.</p>"
+        },
+        "vi": {
+          "title": "Vận chuyển & đổi trả",
+          "slug": "van-chuyen-doi-tra",
+          "description": "Đơn từ $60 được miễn phí vận chuyển. Sản phẩm chưa mở được đổi trả trong 30 ngày.",
+          "content": "<p>Đơn từ $60 được miễn phí vận chuyển. Sản phẩm chưa mở được đổi trả trong 30 ngày.</p>"
+        }
+      }
+    },
+    {
+      "slug": "privacy",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "Privacy policy",
+          "slug": "privacy",
+          "description": "We use your details only to deliver your order and answer your messages.",
+          "content": "<p>We use your details only to deliver your order and answer your messages.</p>"
+        },
+        "vi": {
+          "title": "Chính sách bảo mật",
+          "slug": "chinh-sach-bao-mat",
+          "description": "Chúng tôi chỉ dùng thông tin của bạn để giao hàng và trả lời lời nhắn.",
+          "content": "<p>Chúng tôi chỉ dùng thông tin của bạn để giao hàng và trả lời lời nhắn.</p>"
+        }
+      }
+    }
+  ],
+  "menus": [
+    {
+      "name": "Main menu",
+      "location": "primary",
+      "items": [
+        {
+          "translations": {
+            "en": "Home",
+            "vi": "Trang chủ"
+          },
+          "box_key": "custom",
+          "display_order": 0,
+          "type": "custom",
+          "link": "/"
+        },
+        {
+          "translations": {
+            "en": "Shop",
+            "vi": "Sản phẩm"
+          },
+          "box_key": "custom",
+          "display_order": 1,
+          "type": "custom",
+          "link": "/collections/all",
+          "children": [
+            {
+              "translations": {
+                "en": "Face care",
+                "vi": "Chăm sóc da mặt"
+              },
+              "box_key": "product-categories",
+              "display_order": 0,
+              "type": "category",
+              "category": "face-care"
+            },
+            {
+              "translations": {
+                "en": "Body care",
+                "vi": "Dưỡng thể"
+              },
+              "box_key": "product-categories",
+              "display_order": 1,
+              "type": "category",
+              "category": "body-care"
+            },
+            {
+              "translations": {
+                "en": "Soap & hair",
+                "vi": "Xà phòng & tóc"
+              },
+              "box_key": "product-categories",
+              "display_order": 2,
+              "type": "category",
+              "category": "soap-and-hair"
+            },
+            {
+              "translations": {
+                "en": "Bath & spa",
+                "vi": "Tắm & spa"
+              },
+              "box_key": "product-categories",
+              "display_order": 3,
+              "type": "category",
+              "category": "bath-and-spa"
+            },
+            {
+              "translations": {
+                "en": "Beauty tools",
+                "vi": "Dụng cụ làm đẹp"
+              },
+              "box_key": "product-categories",
+              "display_order": 4,
+              "type": "category",
+              "category": "beauty-tools"
+            }
+          ]
+        },
+        {
+          "translations": {
+            "en": "Journal",
+            "vi": "Cẩm nang"
+          },
+          "box_key": "custom",
+          "display_order": 2,
+          "type": "custom",
+          "link": "/categories/journal"
+        },
+        {
+          "translations": {
+            "en": "Contact",
+            "vi": "Liên hệ"
+          },
+          "box_key": "custom",
+          "display_order": 3,
+          "type": "custom",
+          "link": "#contact"
+        }
+      ]
+    },
+    {
+      "name": "Footer help",
+      "location": "footer_support",
+      "items": [
+        {
+          "translations": {
+            "en": "Shipping & returns",
+            "vi": "Vận chuyển & đổi trả"
+          },
+          "box_key": "custom",
+          "display_order": 0,
+          "type": "custom",
+          "link": "/shipping-and-returns"
+        },
+        {
+          "translations": {
+            "en": "Privacy policy",
+            "vi": "Chính sách bảo mật"
+          },
+          "box_key": "custom",
+          "display_order": 1,
+          "type": "custom",
+          "link": "/privacy"
+        }
+      ]
+    },
+    {
+      "name": "Footer about",
+      "location": "footer_policy",
+      "items": [
+        {
+          "translations": {
+            "en": "About us",
+            "vi": "Giới thiệu"
+          },
+          "box_key": "custom",
+          "display_order": 0,
+          "type": "custom",
+          "link": "/about"
+        }
+      ]
+    }
+  ]
+}

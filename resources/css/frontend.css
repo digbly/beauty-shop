@@ -1,0 +1,120 @@
+@import "tailwindcss" source(none);
+@import "@fontsource/playfair-display/500.css";
+@import "@fontsource/dancing-script/600.css";
+@source "../views/frontend";
+@source "../views/errors";
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* White shelves, leaf-green actions, rose prices, soft mist surfaces and pill buttons. */
+@theme {
+    --font-sans: "Open Sans", "Helvetica Neue", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --font-script: "Dancing Script", "Segoe Script", cursive;
+
+    --color-brand: #2e7257;
+    --color-brand-dark: #1f4f3c;
+    --color-accent: #b0455f;
+    --color-sand: #f4f6f4;
+    --color-paper: #ffffff;
+    --color-ink: #2b302d;
+    --color-teal: #2e7257;
+    --color-amber-accent: #c98a1f;
+    --color-night: #1f2a25;
+
+    --radius-md: 0.25rem;
+    --radius-lg: 0.375rem;
+    --radius-xl: 0.75rem;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-[1170px] px-4;
+    }
+
+    .eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.24em] text-brand;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-8 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-dark;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand px-9 py-2.5 text-sm font-bold text-brand transition-colors hover:bg-brand hover:text-white;
+    }
+
+    .link-underline {
+        @apply border-b border-current pb-0.5 text-sm font-medium transition-colors hover:text-accent;
+    }
+
+    .field {
+        @apply w-full rounded-full border border-slate-300 bg-white px-5 py-3 text-sm text-ink placeholder:text-slate-500;
+    }
+
+    .scrollbar-none {
+        scrollbar-width: none;
+    }
+
+    .article-content {
+        @apply text-base leading-8 text-slate-600;
+    }
+
+    .article-content > * + * {
+        @apply mt-5;
+    }
+
+    .article-content h2 {
+        @apply mt-10 font-serif text-2xl text-slate-900;
+    }
+
+    .article-content h3 {
+        @apply mt-8 text-xl font-semibold text-slate-900;
+    }
+
+    .article-content a {
+        @apply font-medium text-brand underline underline-offset-4;
+    }
+
+    .article-content ul {
+        @apply list-disc space-y-2 pl-6;
+    }
+
+    .article-content ol {
+        @apply list-decimal space-y-2 pl-6;
+    }
+
+    .article-content blockquote {
+        @apply border-l-2 border-brand pl-5 font-serif text-lg italic text-slate-700;
+    }
+
+    .article-content pre {
+        @apply overflow-x-auto bg-slate-900 p-4 text-sm text-slate-100;
+    }
+}
