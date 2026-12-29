@@ -16,6 +16,7 @@ A cosmetics and skincare storefront for [Digbly CMS](https://github.com/digbly/c
 ```bash
 git clone git@github.com:digbly/beauty-shop.git
 cd beauty-shop
+touch database/database.sqlite    # composer setup needs the file to exist
 composer setup
 pnpm install && pnpm run build
 php artisan storage:link
