@@ -12,7 +12,7 @@
 
     <div class="p-3">
         @if (count($categories) === 0)
-            <p class="px-2 py-2 text-sm text-slate-500">{{ $messages['no_categories'] ?? 'No categories yet.' }}</p>
+            <p class="px-2 py-2 text-sm text-slate-600">{{ $messages['no_categories'] ?? 'No categories yet.' }}</p>
         @else
             <ul class="space-y-1">
                 @foreach ($categories as $category)

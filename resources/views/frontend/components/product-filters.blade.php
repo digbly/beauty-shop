@@ -3,7 +3,7 @@
     $categories = $categories ?? [];
     $brands = $brands ?? [];
     $field = 'w-full border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-ink focus:outline-none';
-    $label = 'mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500';
+    $label = 'mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600';
     $active = collect(['q', 'brand', 'min_price', 'max_price', 'sale', 'in_stock'])->contains(fn ($key) => ($filters[$key] ?? '') !== '');
 @endphp
 <div x-data="{ open: {{ $active ? 'true' : 'false' }} }" class="mb-10">
@@ -12,9 +12,9 @@
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" /></svg>
             {{ __('frontend.filter_products') }}
         </button>
-        <p class="text-sm text-slate-500">{{ trans_choice('frontend.products_found', $total, ['count' => $total]) }}</p>
+        <p class="text-sm text-slate-600">{{ trans_choice('frontend.products_found', $total, ['count' => $total]) }}</p>
         <form action="{{ $sortAction }}" method="GET" class="flex items-center gap-2">
-            <label for="sort-select" class="text-xs uppercase tracking-wider text-slate-500">{{ __('frontend.sort_by') }}</label>
+            <label for="sort-select" class="text-xs uppercase tracking-wider text-slate-600">{{ __('frontend.sort_by') }}</label>
             @foreach (['q', 'category', 'brand', 'min_price', 'max_price', 'sale', 'in_stock'] as $key)
                 @if (($filters[$key] ?? '') !== '')
                     <input type="hidden" name="{{ $key }}" value="{{ $filters[$key] }}">

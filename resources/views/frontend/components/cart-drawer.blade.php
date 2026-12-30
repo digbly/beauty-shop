@@ -57,7 +57,7 @@
             <button
                 type="button"
                 @click="open = false"
-                class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-accent/30"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-accent/30"
                 aria-label="{{ $messages['close'] ?? 'Close' }}"
             >
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -78,7 +78,7 @@
                         </svg>
                     </div>
                     <p class="mt-4 text-base font-semibold text-slate-900">{{ $messages['cart_empty'] ?? 'Your cart is empty.' }}</p>
-                    <p class="mt-1 text-sm text-slate-500">{{ $messages['cart_empty_description'] ?? 'Explore our products and add your favourites to the cart.' }}</p>
+                    <p class="mt-1 text-sm text-slate-600">{{ $messages['cart_empty_description'] ?? 'Explore our products and add your favourites to the cart.' }}</p>
                     <a href="{{ home_url('collections/all', $locale) }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark">
                         {{ $messages['continue_shopping'] ?? 'Continue shopping' }}
                     </a>
@@ -107,9 +107,9 @@
                             <div class="min-w-0 flex-1">
                                 <a href="{{ $itemUrl }}" class="line-clamp-2 text-sm font-semibold text-slate-900 transition hover:text-accent">{{ $item['name'] }}</a>
                                 @if (! empty($item['variant_label']))
-                                    <p class="mt-0.5 text-xs text-slate-500">{{ $item['variant_label'] }}</p>
+                                    <p class="mt-0.5 text-xs text-slate-600">{{ $item['variant_label'] }}</p>
                                 @endif
-                                <p class="mt-1 text-xs text-slate-500">{{ $messages['quantity'] ?? 'Quantity' }}: <span class="font-medium text-slate-700">{{ (int) $item['quantity'] }}</span></p>
+                                <p class="mt-1 text-xs text-slate-600">{{ $messages['quantity'] ?? 'Quantity' }}: <span class="font-medium text-slate-700">{{ (int) $item['quantity'] }}</span></p>
                             </div>
                             <div class="shrink-0 text-right">
                                 <span class="text-sm font-bold text-accent">{{ $item['line_total_formatted'] ?? '' }}</span>
@@ -125,7 +125,7 @@
             <div class="border-t border-slate-100 bg-paper px-5 py-4">
                 <dl class="space-y-2 text-sm">
                     <div class="flex items-center justify-between gap-4">
-                        <dt class="text-slate-500">{{ $messages['subtotal'] ?? 'Subtotal' }}</dt>
+                        <dt class="text-slate-600">{{ $messages['subtotal'] ?? 'Subtotal' }}</dt>
                         <dd class="font-medium text-slate-900">{{ $cart['subtotal_formatted'] ?? '0₫' }}</dd>
                     </div>
                     <div class="flex items-center justify-between gap-4 border-t border-dashed border-slate-200 pt-2">

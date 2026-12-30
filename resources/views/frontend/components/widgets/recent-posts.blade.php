@@ -13,7 +13,7 @@
 
     <div class="p-3">
         @if (count($posts) === 0)
-            <p class="px-2 py-2 text-sm text-slate-500">{{ $messages['widget_no_posts'] ?? 'No posts yet.' }}</p>
+            <p class="px-2 py-2 text-sm text-slate-600">{{ $messages['widget_no_posts'] ?? 'No posts yet.' }}</p>
         @else
             <ul class="space-y-1">
                 @foreach ($posts as $post)
@@ -23,7 +23,7 @@
                             <span class="min-w-0">
                                 <span class="block text-sm font-semibold leading-5 text-slate-700 transition-colors group-hover:text-accent">{{ $post['title'] }}</span>
                                 @if (! empty($post['created_at']))
-                                    <time datetime="{{ $post['created_at'] }}" class="mt-0.5 block text-xs text-slate-400">{{ \Illuminate\Support\Carbon::parse($post['created_at'])->format('M j, Y') }}</time>
+                                    <time datetime="{{ $post['created_at'] }}" class="mt-0.5 block text-xs text-slate-600">{{ \Illuminate\Support\Carbon::parse($post['created_at'])->format('M j, Y') }}</time>
                                 @endif
                             </span>
                         </a>

@@ -11,9 +11,9 @@
     <div class="flex flex-1 flex-col items-center px-5 py-5">
         <h3 class="text-sm font-bold text-ink"><a href="{{ $post['url'] ?? '#' }}" class="hover:text-accent">{{ $post['title'] }}</a></h3>
         @if (! empty($post['description']))
-            <p class="mt-3 line-clamp-2 text-sm leading-6 text-slate-500">{{ $post['description'] }}</p>
+            <p class="mt-3 line-clamp-2 text-sm leading-6 text-slate-600">{{ $post['description'] }}</p>
         @endif
         <span class="mt-3 block h-0.5 w-4 bg-ink" aria-hidden="true"></span>
-        <time class="mt-auto pt-4 text-xs text-slate-500" datetime="{{ $post['created_at'] ?? '' }}">{{ $date }}</time>
+        <time class="mt-auto pt-4 text-xs text-slate-600" datetime="{{ $post['created_at'] ?? '' }}">{{ $date }}</time>
     </div>
 </article>

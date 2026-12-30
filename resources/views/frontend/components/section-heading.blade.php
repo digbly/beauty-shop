@@ -6,6 +6,6 @@
         <path d="M22 8c2-4 6-5 10-4-2 4-6 5-10 4Zm14 4c2-4 6-5 9-3-2 3-5 4-9 3Zm38-4c-2-4-6-5-10-4 2 4 6 5 10 4Zm-14 4c-2-4-6-5-9-3 2 3 5 4 9 3Z" />
     </svg>
     @if (! empty($subtitle))
-        <p class="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-500">{{ $subtitle }}</p>
+        <p class="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-600">{{ $subtitle }}</p>
     @endif
 </div>

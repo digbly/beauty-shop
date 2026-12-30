@@ -30,7 +30,7 @@
             @if (! empty($post['description']))
                 <p class="mt-5 text-base leading-7 text-slate-600">{{ $post['description'] }}</p>
             @endif
-            <p class="mt-5 text-xs text-slate-500">
+            <p class="mt-5 text-xs text-slate-600">
                 {{ $messages['by'] }} {{ $post['author_name'] ?? $siteName }} ·
                 <time datetime="{{ $post['created_at'] ?? '' }}">{{ $formatDate($post['created_at'] ?? null) }}</time> ·
                 {{ $post['views'] ?? 0 }} {{ $messages['views'] }}
@@ -51,7 +51,7 @@
                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 </svg>
                 {{ $messages['comments'] ?? 'Comments' }}
-                <span class="text-sm font-semibold text-slate-400">({{ $comments['total'] ?? 0 }})</span>
+                <span class="text-sm font-semibold text-slate-600">({{ $comments['total'] ?? 0 }})</span>
             </h2>
 
             @if (! empty($commentStatus))

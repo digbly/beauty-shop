@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckoutController;
@@ -65,6 +68,32 @@ $frontendRoutes = function (): void {
     // Static pages resolve last so they never shadow the reserved routes above.
     Route::get('/{slug}', [PageController::class, 'show'])->name('pages.show');
 };
+
+// Locale-prefixed storefront auth screens and their form posts, registered
+// before the frontend routes so `/vi/login` never falls into the page slug
+// catch-all. The unprefixed core auth routes stay untouched at `/login` etc.
+Route::prefix('{locale}')
+    ->where(['locale' => '[A-Za-z]{2,3}([_-][A-Za-z]{2,4})?'])
+    ->middleware(SetLocale::class)
+    ->name('frontend.locale.')
+    ->group(function () {
+        Route::middleware('guest:web')->group(function () {
+            Route::get('/login', [LoginController::class, 'show'])->name('login');
+            Route::post('/login', [LoginController::class, 'store'])
+                ->middleware('throttle:login')
+                ->name('login.attempt');
+
+            Route::get('/register', [RegisterController::class, 'show'])->name('register');
+            Route::post('/register', [RegisterController::class, 'store'])
+                ->middleware('throttle:auth')
+                ->name('register.store');
+
+            Route::get('/forgot-password', [ForgotPasswordController::class, 'show'])->name('password.request');
+            Route::post('/forgot-password', [ForgotPasswordController::class, 'store'])
+                ->middleware('throttle:auth')
+                ->name('password.email');
+        });
+    });
 
 // Locale-prefixed routes are registered first so a two-letter page slug can
 // never shadow a language segment.

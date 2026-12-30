@@ -3,6 +3,7 @@
 namespace Tests\Feature\Storefront;
 
 use Digbly\Core\Facades\Setting;
+use Digbly\Core\Models\Language;
 use Digbly\Core\Models\Pages\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Ecommerce\Models\Cart;
@@ -323,5 +324,49 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertViewIs('frontend.pages.product')
             ->assertSee('Tivi tiếng Việt');
+    }
+
+    public function test_prefix_mode_serves_vietnamese_auth_pages_and_localizes_account_links(): void
+    {
+        Setting::set('multiple_language', 'prefix');
+        Setting::set('language', 'en');
+        Language::query()->firstOrCreate(['code' => 'en'], ['name' => 'English', 'is_default' => true]);
+        Language::query()->firstOrCreate(['code' => 'vi'], ['name' => 'Vietnamese', 'is_default' => false]);
+
+        $this->get('/vi')
+            ->assertOk()
+            ->assertSee('href="'.url('/vi/login').'"', false);
+
+        $this->get('/vi/login')
+            ->assertOk()
+            ->assertViewIs('frontend.auth.login')
+            ->assertSee('action="'.url('/vi/login').'"', false)
+            ->assertSee('href="'.url('/vi/register').'"', false)
+            ->assertSee('href="'.url('/vi/forgot-password').'"', false)
+            ->assertSee('Mật khẩu');
+
+        $this->get('/vi/register')
+            ->assertOk()
+            ->assertViewIs('frontend.auth.register')
+            ->assertSee('action="'.url('/vi/register').'"', false)
+            ->assertSee('Họ và tên')
+            ->assertSee('href="'.url('/vi/login').'"', false);
+
+        $this->get('/vi/forgot-password')
+            ->assertOk()
+            ->assertViewIs('frontend.auth.forgot-password')
+            ->assertSee('action="'.url('/vi/forgot-password').'"', false)
+            ->assertSee('Đặt lại mật khẩu')
+            ->assertSee('href="'.url('/vi/login').'"', false);
+    }
+
+    public function test_default_locale_account_link_stays_unprefixed(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('href="'.url('/login').'"', false)
+            ->assertDontSee('href="'.url('/vi/login').'"', false);
+
+        $this->get('/login')->assertOk();
     }
 }

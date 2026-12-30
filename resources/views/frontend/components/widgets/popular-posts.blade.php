@@ -13,7 +13,7 @@
 
     <div class="p-3">
         @if (count($posts) === 0)
-            <p class="px-2 py-2 text-sm text-slate-500">{{ $messages['widget_no_posts'] ?? 'No posts yet.' }}</p>
+            <p class="px-2 py-2 text-sm text-slate-600">{{ $messages['widget_no_posts'] ?? 'No posts yet.' }}</p>
         @else
             <ul class="space-y-1">
                 @foreach ($posts as $post)
@@ -22,7 +22,7 @@
                             <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
                             <span class="min-w-0">
                                 <span class="block text-sm font-semibold leading-5 text-slate-700 transition-colors group-hover:text-accent">{{ $post['title'] }}</span>
-                                <span class="mt-0.5 block text-xs text-slate-400">{{ $post['views'] ?? 0 }} {{ $messages['views'] ?? 'views' }}</span>
+                                <span class="mt-0.5 block text-xs text-slate-600">{{ $post['views'] ?? 0 }} {{ $messages['views'] ?? 'views' }}</span>
                             </span>
                         </a>
                     </li>

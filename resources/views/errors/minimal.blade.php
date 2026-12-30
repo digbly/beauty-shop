@@ -12,7 +12,7 @@
         <main>
             <p class="font-serif text-7xl text-accent">{{ $code }}</p>
             <h1 class="mt-4 text-3xl">{{ __('frontend.error_'.$code.'_title') }}</h1>
-            <p class="mx-auto mt-3 max-w-md text-slate-500">{{ __('frontend.error_'.$code.'_text') }}</p>
+            <p class="mx-auto mt-3 max-w-md text-slate-600">{{ __('frontend.error_'.$code.'_text') }}</p>
             <a href="{{ url('/') }}" class="btn-primary mt-8">{{ __('frontend.back_home') }}</a>
         </main>
     </body>

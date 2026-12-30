@@ -7,9 +7,9 @@
     $footerPolicyNav = $footerPolicyNav ?? [];
     $cart = $cart ?? ['count' => 0, 'items' => []];
     $flash = $flash ?? [];
-    // Sidebar widgets belong to content pages, not the shopping journey.
+    // Sidebar widgets belong to content pages, not the shopping journey or auth screens.
     $showSidebar = ! empty($sidebarWidgets)
-        && ! request()->routeIs('*cart.*', '*checkout.*', '*orders.*', '*products.*', '*collections.*')
+        && ! request()->routeIs('*cart.*', '*checkout.*', '*orders.*', '*products.*', '*collections.*', '*login*', '*register*', '*password*')
         && ! (request()->routeIs('home', '*.home') && (string) theme_setting('home_widgets') === '0');
     $flashStyles = [
         'success' => 'border-brand bg-white text-brand',

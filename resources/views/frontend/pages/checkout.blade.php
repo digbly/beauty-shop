@@ -24,7 +24,7 @@
         $selectedShipping = old('shipping_rate_id', $shippingRates[0]['id'] ?? null);
         $selectedPayment = old('payment_method_id', $paymentMethods[0]['id'] ?? null);
         $noPaymentMethods = count($paymentMethods) === 0;
-        $inputClass = 'w-full border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20';
+        $inputClass = 'w-full border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-600 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20';
         $labelClass = 'block text-sm font-medium text-slate-700';
     @endphp
 
@@ -33,7 +33,7 @@
     @if ($count === 0)
         <section class="rounded-xl bg-white p-8 text-center ring-1 ring-slate-200 sm:p-12">
             <h2 class="text-xl font-bold text-slate-900">{{ $messages['cart_empty'] ?? 'Your cart is empty.' }}</h2>
-            <p class="mx-auto mt-2 max-w-md text-sm text-slate-500">{{ $messages['cart_empty_description'] ?? 'Explore our products and add your favourites to the cart.' }}</p>
+            <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">{{ $messages['cart_empty_description'] ?? 'Explore our products and add your favourites to the cart.' }}</p>
             <a href="{{ home_url('collections/all', $locale) }}" class="mt-6 inline-flex items-center gap-2 bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark">
                 {{ $messages['continue_shopping'] ?? 'Continue shopping' }}
             </a>
@@ -198,7 +198,7 @@
                                         <span class="min-w-0">
                                             <span class="block text-sm font-semibold text-slate-900">{{ $method['name'] }}</span>
                                             @if (! empty($method['instructions']))
-                                                <span class="mt-1 block text-xs leading-relaxed text-slate-500">{{ $method['instructions'] }}</span>
+                                                <span class="mt-1 block text-xs leading-relaxed text-slate-600">{{ $method['instructions'] }}</span>
                                             @endif
                                         </span>
                                     </label>
@@ -240,9 +240,9 @@
                                     <div class="min-w-0 flex-1">
                                         <a href="{{ $itemUrl }}" class="line-clamp-2 text-sm font-medium text-slate-800 transition hover:text-accent">{{ $item['name'] }}</a>
                                         @if (! empty($item['variant_label']))
-                                            <p class="mt-0.5 text-xs text-slate-500">{{ $item['variant_label'] }}</p>
+                                            <p class="mt-0.5 text-xs text-slate-600">{{ $item['variant_label'] }}</p>
                                         @endif
-                                        <p class="mt-1 text-xs text-slate-500">{{ (int) $item['quantity'] }} &times; {{ $item['unit_price_formatted'] ?? '' }}</p>
+                                        <p class="mt-1 text-xs text-slate-600">{{ (int) $item['quantity'] }} &times; {{ $item['unit_price_formatted'] ?? '' }}</p>
                                     </div>
                                     <span class="shrink-0 text-sm font-semibold text-slate-900">{{ $item['line_total_formatted'] ?? '' }}</span>
                                 </li>
@@ -251,7 +251,7 @@
 
                         <dl class="mt-4 space-y-3 border-t border-slate-100 pt-4 text-sm">
                             <div class="flex items-center justify-between gap-4">
-                                <dt class="text-slate-500">{{ $messages['subtotal'] ?? 'Subtotal' }}</dt>
+                                <dt class="text-slate-600">{{ $messages['subtotal'] ?? 'Subtotal' }}</dt>
                                 <dd class="font-medium text-slate-900">{{ $cartSummary['subtotal_formatted'] ?? '0₫' }}</dd>
                             </div>
 
@@ -290,7 +290,7 @@
                         </a>
                     </section>
 
-                    <div class="flex items-center gap-2 bg-white px-4 py-3 text-xs text-slate-500 ring-1 ring-slate-200">
+                    <div class="flex items-center gap-2 bg-white px-4 py-3 text-xs text-slate-600 ring-1 ring-slate-200">
                         <svg class="h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
                             <path d="m9 12 2 2 4-4" />

@@ -22,6 +22,6 @@
         @endfor
     </span>
     @if ($showCount)
-        <span class="text-xs text-slate-500">({{ $count }})</span>
+        <span class="text-xs text-slate-600">({{ $count }})</span>
     @endif
 </span>

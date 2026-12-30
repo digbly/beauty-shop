@@ -13,11 +13,11 @@
     @section('content')
         <header class="mb-10 text-center">
             <h1 class="font-serif text-4xl">{{ $heading ?? $siteName }}</h1>
-            <p class="mt-3 text-slate-500">{{ $subheading ?? '' }}</p>
+            <p class="mt-3 text-slate-600">{{ $subheading ?? '' }}</p>
         </header>
 
         @if (empty($posts['data']))
-            <p class="py-14 text-center text-slate-500">{{ __('frontend.no_posts') }}</p>
+            <p class="py-14 text-center text-slate-600">{{ __('frontend.no_posts') }}</p>
         @else
             <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($posts['data'] as $post)

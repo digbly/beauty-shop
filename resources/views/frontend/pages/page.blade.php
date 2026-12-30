@@ -21,7 +21,7 @@
             @if (! empty($content))
                 <div class="article-content mx-auto max-w-2xl">{!! $content !!}</div>
             @else
-                <p class="py-14 text-center text-slate-500">{{ __('frontend.no_content') }}</p>
+                <p class="py-14 text-center text-slate-600">{{ __('frontend.no_content') }}</p>
             @endif
         </article>
         @endsection

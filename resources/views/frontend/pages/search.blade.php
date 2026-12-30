@@ -43,6 +43,6 @@
     @endif
 
     @if ($search !== '' && $productItems === [] && $postItems === [])
-        <p class="py-10 text-center text-slate-500">{{ __('frontend.no_results') }}</p>
+        <p class="py-10 text-center text-slate-600">{{ __('frontend.no_results') }}</p>
     @endif
 @endsection

@@ -187,18 +187,18 @@
                             'starClass' => 'h-4 w-4',
                         ])
                         <span class="font-semibold text-slate-700">{{ number_format($reviewAvg, 1) }}</span>
-                        <a href="#reviews" class="text-slate-500 transition-colors hover:text-brand">
+                        <a href="#reviews" class="text-slate-600 transition-colors hover:text-brand">
                             {{ str_replace(':count', (string) $reviewCount, $messages['reviews_count'] ?? ':count reviews') }}
                         </a>
                     @else
-                        <a href="#reviews" class="text-slate-500 transition-colors hover:text-brand">{{ $messages['no_reviews'] ?? 'No reviews yet.' }}</a>
+                        <a href="#reviews" class="text-slate-600 transition-colors hover:text-brand">{{ $messages['no_reviews'] ?? 'No reviews yet.' }}</a>
                     @endif
                 </div>
 
                 <div class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 bg-brand/5 px-4 py-3">
                     <span class="text-2xl font-semibold text-brand sm:text-3xl" x-text="price">{{ $product['price_formatted'] ?? '' }}</span>
                     @if (! empty($product['compare_price_formatted']))
-                        <span class="text-base font-medium text-slate-400 line-through" x-show="hasDiscount" x-text="comparePrice">{{ $product['compare_price_formatted'] }}</span>
+                        <span class="text-base font-medium text-slate-600 line-through" x-show="hasDiscount" x-text="comparePrice">{{ $product['compare_price_formatted'] }}</span>
                     @endif
                     @if (! empty($product['discount_percent']))
                         <span class="inline-flex items-center bg-brand px-2 py-0.5 text-xs font-bold text-white" x-show="hasDiscount" x-text="'-' + discountPercent + '%'">
@@ -214,7 +214,7 @@
                 {{-- Variants --}}
                 @if (count($variants) > 1)
                     <div class="mt-5">
-                        <p id="variant-label" class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                        <p id="variant-label" class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-600">
                             {{ $messages['select_variant'] ?? 'Choose an option' }}
                         </p>
                         <div role="group" aria-labelledby="variant-label" class="grid gap-2 sm:grid-cols-2">
@@ -239,10 +239,10 @@
                                     <span class="flex flex-wrap items-baseline gap-2">
                                         <span class="font-bold text-brand">{{ $variant['price_formatted'] ?? '' }}</span>
                                         @if ($compare)
-                                            <span class="text-xs text-slate-400 line-through">{{ $compare }}</span>
+                                            <span class="text-xs text-slate-600 line-through">{{ $compare }}</span>
                                         @endif
                                     </span>
-                                    <span class="text-xs {{ empty($variant['in_stock']) ? 'text-slate-400' : 'text-emerald-600' }}">
+                                    <span class="text-xs {{ empty($variant['in_stock']) ? 'text-slate-600' : 'text-emerald-700' }}">
                                         {{ empty($variant['in_stock'])
                                             ? ($messages['out_of_stock'] ?? 'Out of stock')
                                             : (($variant['stock'] > 0 && $variant['stock'] <= 5 && empty($variant['allow_backorder']))
@@ -260,7 +260,7 @@
                     </p>
                 @endif
 
-                <p class="mt-4 flex items-center gap-2 text-sm font-medium" :class="canBuy ? 'text-emerald-600' : 'text-slate-400'">
+                <p class="mt-4 flex items-center gap-2 text-sm font-medium" :class="canBuy ? 'text-emerald-700' : 'text-slate-600'">
                     <span class="inline-block h-2 w-2 rounded-full" :class="canBuy ? 'bg-emerald-500' : 'bg-slate-300'"></span>
                     <span x-text="stockLabel">{{ $defaultStockLabel }}</span>
                 </p>
@@ -272,7 +272,7 @@
                     <div class="flex flex-wrap items-center gap-3">
                         <label for="product-quantity" class="text-sm font-semibold text-slate-700">{{ $messages['quantity'] ?? 'Quantity' }}</label>
                         <div class="inline-flex items-stretch overflow-hidden border border-slate-200 bg-white">
-                            <button type="button" class="px-3 py-2 text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-800" @click="if (qty > 1) qty--" aria-label="{{ $messages['quantity'] ?? 'Quantity' }} -">
+                            <button type="button" class="px-3 py-2 text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-800" @click="if (qty > 1) qty--" aria-label="{{ $messages['quantity'] ?? 'Quantity' }} -">
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/></svg>
                             </button>
                             <input
@@ -287,7 +287,7 @@
                                 inputmode="numeric"
                                 class="w-16 border-x border-slate-200 px-2 py-2 text-center text-sm text-slate-700 focus:outline-none"
                             >
-                            <button type="button" class="px-3 py-2 text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-800" @click="if (qty < maxQty) qty++" aria-label="{{ $messages['quantity'] ?? 'Quantity' }} +">
+                            <button type="button" class="px-3 py-2 text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-800" @click="if (qty < maxQty) qty++" aria-label="{{ $messages['quantity'] ?? 'Quantity' }} +">
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                             </button>
                         </div>
@@ -323,25 +323,25 @@
                 <dl class="mt-5 divide-y divide-slate-100 border-t border-slate-100 text-sm">
                     @if ($defaultSku)
                         <div class="flex gap-3 py-2">
-                            <dt class="w-28 shrink-0 font-semibold text-slate-500">{{ $messages['sku'] ?? 'SKU' }}</dt>
+                            <dt class="w-28 shrink-0 font-semibold text-slate-600">{{ $messages['sku'] ?? 'SKU' }}</dt>
                             <dd class="text-slate-800">
                                 <span x-text="selected?.sku ?? {{ \Illuminate\Support\Js::from($defaultSku) }}">{{ $defaultSku }}</span>
                             </dd>
                         </div>
                     @endif
                     <div class="flex gap-3 py-2">
-                        <dt class="w-28 shrink-0 font-semibold text-slate-500">{{ $messages['availability'] ?? 'Availability' }}</dt>
+                        <dt class="w-28 shrink-0 font-semibold text-slate-600">{{ $messages['availability'] ?? 'Availability' }}</dt>
                         <dd class="text-slate-800">{{ $defaultStockLabel }}</dd>
                     </div>
                     @if (! empty($product['brand']))
                         <div class="flex gap-3 py-2">
-                            <dt class="w-28 shrink-0 font-semibold text-slate-500">{{ $messages['brand_label'] ?? 'Brand' }}</dt>
+                            <dt class="w-28 shrink-0 font-semibold text-slate-600">{{ $messages['brand_label'] ?? 'Brand' }}</dt>
                             <dd class="text-slate-800">{{ $product['brand'] }}</dd>
                         </div>
                     @endif
                     @if (! empty($product['category_name']))
                         <div class="flex gap-3 py-2">
-                            <dt class="w-28 shrink-0 font-semibold text-slate-500">{{ $messages['category_label'] ?? 'Category' }}</dt>
+                            <dt class="w-28 shrink-0 font-semibold text-slate-600">{{ $messages['category_label'] ?? 'Category' }}</dt>
                             <dd class="text-slate-800">
                                 @if (! empty($product['category_url']))
                                     <a href="{{ $product['category_url'] }}" class="text-brand hover:underline">{{ $product['category_name'] }}</a>
@@ -353,7 +353,7 @@
                     @endif
                     @if (count($options) > 0)
                         <div class="flex gap-3 py-2">
-                            <dt class="w-28 shrink-0 font-semibold text-slate-500">{{ $messages['options'] ?? 'Options' }}</dt>
+                            <dt class="w-28 shrink-0 font-semibold text-slate-600">{{ $messages['options'] ?? 'Options' }}</dt>
                             <dd class="space-y-1 text-slate-800">
                                 @foreach ($options as $option)
                                     <div>
@@ -380,7 +380,7 @@
             @if (! empty($product['content']))
                 <div class="article-content">{!! $product['content'] !!}</div>
             @else
-                <p class="text-sm text-slate-500">{{ $messages['no_description'] ?? 'No description available.' }}</p>
+                <p class="text-sm text-slate-600">{{ $messages['no_description'] ?? 'No description available.' }}</p>
             @endif
         </section>
 
@@ -389,31 +389,31 @@
             <dl class="grid gap-x-8 gap-y-0 text-sm sm:grid-cols-2">
                 @if ($defaultSku)
                     <div class="flex gap-3 border-b border-slate-100 py-2">
-                        <dt class="w-32 shrink-0 font-semibold text-slate-500">{{ $messages['sku'] ?? 'SKU' }}</dt>
+                        <dt class="w-32 shrink-0 font-semibold text-slate-600">{{ $messages['sku'] ?? 'SKU' }}</dt>
                         <dd class="text-slate-800">{{ $defaultSku }}</dd>
                     </div>
                 @endif
                 @if (! empty($product['brand']))
                     <div class="flex gap-3 border-b border-slate-100 py-2">
-                        <dt class="w-32 shrink-0 font-semibold text-slate-500">{{ $messages['brand_label'] ?? 'Brand' }}</dt>
+                        <dt class="w-32 shrink-0 font-semibold text-slate-600">{{ $messages['brand_label'] ?? 'Brand' }}</dt>
                         <dd class="text-slate-800">{{ $product['brand'] }}</dd>
                     </div>
                 @endif
                 @if (! empty($product['category_name']))
                     <div class="flex gap-3 border-b border-slate-100 py-2">
-                        <dt class="w-32 shrink-0 font-semibold text-slate-500">{{ $messages['category_label'] ?? 'Category' }}</dt>
+                        <dt class="w-32 shrink-0 font-semibold text-slate-600">{{ $messages['category_label'] ?? 'Category' }}</dt>
                         <dd class="text-slate-800">{{ $product['category_name'] }}</dd>
                     </div>
                 @endif
                 @foreach ($options as $option)
                     <div class="flex gap-3 border-b border-slate-100 py-2">
-                        <dt class="w-32 shrink-0 font-semibold text-slate-500">{{ $option['label'] ?? ($option['name'] ?? '') }}</dt>
+                        <dt class="w-32 shrink-0 font-semibold text-slate-600">{{ $option['label'] ?? ($option['name'] ?? '') }}</dt>
                         <dd class="text-slate-800">{{ implode(', ', array_column($option['values'] ?? [], 'label')) }}</dd>
                     </div>
                 @endforeach
                 @if (count($variants) > 0)
                     <div class="flex gap-3 border-b border-slate-100 py-2 sm:col-span-2">
-                        <dt class="w-32 shrink-0 font-semibold text-slate-500">{{ $messages['select_variant'] ?? 'Choose an option' }}</dt>
+                        <dt class="w-32 shrink-0 font-semibold text-slate-600">{{ $messages['select_variant'] ?? 'Choose an option' }}</dt>
                         <dd class="flex flex-wrap gap-1.5">
                             @foreach ($variants as $variant)
                                 <span class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
@@ -449,13 +449,13 @@
                                 'starClass' => 'h-5 w-5',
                             ])
                             <span class="text-xl font-semibold text-ink">{{ number_format($reviewAvg, 1) }}</span>
-                            <span class="text-sm text-slate-500">/ 5</span>
-                            <span class="text-sm text-slate-500">{{ str_replace(':count', (string) $reviewCount, $messages['reviews_count'] ?? ':count reviews') }}</span>
+                            <span class="text-sm text-slate-600">/ 5</span>
+                            <span class="text-sm text-slate-600">{{ str_replace(':count', (string) $reviewCount, $messages['reviews_count'] ?? ':count reviews') }}</span>
                         </div>
                     @endif
 
                     @if (count($reviews) === 0)
-                        <p class="rounded-lg border border-dashed border-slate-200 px-4 py-6 text-center text-sm text-slate-500">
+                        <p class="rounded-lg border border-dashed border-slate-200 px-4 py-6 text-center text-sm text-slate-600">
                             {{ $messages['no_reviews'] ?? 'No reviews yet. Be the first to review this product.' }}
                         </p>
                     @else
@@ -476,7 +476,7 @@
                                             <span class="text-sm font-semibold text-slate-800">{{ $review['author'] ?? ($messages['verified_customer'] ?? 'Verified customer') }}</span>
                                         </div>
                                         @if ($reviewDate !== '')
-                                            <time class="text-xs text-slate-400" datetime="{{ $review['created_at'] }}">{{ $reviewDate }}</time>
+                                            <time class="text-xs text-slate-600" datetime="{{ $review['created_at'] }}">{{ $reviewDate }}</time>
                                         @endif
                                     </div>
                                     @if (! empty($review['title']))
@@ -497,7 +497,7 @@
                         <h3 class="text-base font-bold text-ink">{{ $messages['write_review'] ?? 'Write a review' }}</h3>
 
                         <fieldset>
-                            <legend class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+                            <legend class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
                                 {{ $messages['rating'] ?? 'Rating' }} <span class="text-brand" aria-hidden="true">*</span>
                             </legend>
                             <div class="flex flex-wrap gap-1.5">
@@ -524,7 +524,7 @@
                         </fieldset>
 
                         <div>
-                            <label for="review-title" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+                            <label for="review-title" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
                                 {{ $messages['review_title'] ?? 'Review title' }}
                             </label>
                             <input
@@ -541,7 +541,7 @@
                         </div>
 
                         <div>
-                            <label for="review-body" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+                            <label for="review-body" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
                                 {{ $messages['review_body'] ?? 'Your review' }}
                             </label>
                             <textarea
@@ -560,7 +560,7 @@
                             {{ $messages['submit_review'] ?? 'Submit review' }}
                         </button>
 
-                        <p class="text-xs leading-5 text-slate-500">{{ __('frontend.review_moderation_note') }}</p>
+                        <p class="text-xs leading-5 text-slate-600">{{ __('frontend.review_moderation_note') }}</p>
                     </form>
                 </div>
             </div>

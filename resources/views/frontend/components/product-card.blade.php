@@ -60,8 +60,8 @@
     <h3 class="mt-3 truncate px-1 text-sm text-slate-600"><a href="{{ $productUrl }}" class="hover:text-brand" title="{{ $productName }}">{{ $productName }}</a></h3>
     <p class="mt-1.5 flex flex-wrap items-baseline justify-center gap-x-2 text-sm">
         @if (! empty($product['compare_price_formatted']))
-            <s class="text-slate-400">{{ $product['compare_price_formatted'] }}</s>
-            <span class="text-slate-400" aria-hidden="true">/</span>
+            <s class="text-slate-600">{{ $product['compare_price_formatted'] }}</s>
+            <span class="text-slate-600" aria-hidden="true">/</span>
         @endif
         <span class="font-bold text-brand">{{ $product['price_formatted'] ?? '' }}</span>
     </p>

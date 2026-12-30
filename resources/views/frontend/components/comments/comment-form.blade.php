@@ -4,7 +4,7 @@
     $compact = $compact ?? false;
     $submitLabel = $submitLabel ?? ($messages['submit_comment'] ?? 'Post comment');
     $user = auth()->user();
-    $fieldClass = 'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20';
+    $fieldClass = 'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-600 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20';
     $oldContent = (string) old('parent_id', '') === (string) ($parentId ?? '') ? old('content', '') : '';
 @endphp
 <form action="{{ home_url('posts/'.$postId.'/comments', app()->getLocale()) }}" method="POST" class="space-y-4">

@@ -16,20 +16,20 @@
         $createdAt = ! empty($order['created_at']) ? \Carbon\Carbon::parse($order['created_at'])->format('d/m/Y H:i') : null;
         $paidAt = ! empty($order['paid_at']) ? \Carbon\Carbon::parse($order['paid_at'])->format('d/m/Y H:i') : null;
         $metaItemClass = 'rounded-lg bg-paper px-3.5 py-3';
-        $metaLabelClass = 'text-xs font-medium uppercase tracking-wider text-slate-500';
+        $metaLabelClass = 'text-xs font-medium uppercase tracking-wider text-slate-600';
         $metaValueClass = 'mt-1 text-sm font-semibold text-slate-900';
     @endphp
 
     {{-- Success header --}}
     <section class="mb-6 bg-white p-6 text-center ring-1 ring-slate-200 sm:p-8">
-        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-4 ring-emerald-50/60">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 ring-4 ring-emerald-50/60">
             <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="m5 13 4 4L19 7" />
             </svg>
         </div>
         <h1 class="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{{ $heading ?: ($messages['order_success'] ?? 'Order confirmed') }}</h1>
         <p class="mt-1 text-base font-semibold text-ink">{{ $messages['thank_you_order'] ?? 'Thank you for your order!' }}</p>
-        <p class="mt-1 text-sm text-slate-500">{{ $messages['order_placed'] ?? 'Your order has been placed successfully.' }}</p>
+        <p class="mt-1 text-sm text-slate-600">{{ $messages['order_placed'] ?? 'Your order has been placed successfully.' }}</p>
 
         <div class="mx-auto mt-4 max-w-2xl px-4 py-3 text-sm {{ $isPending ? 'bg-amber-50 text-amber-800' : 'bg-emerald-50 text-emerald-800' }}" role="status">
             {{ $isPending
@@ -38,7 +38,7 @@
         </div>
 
         @if (! empty($order['customer_email']))
-            <p class="mt-3 text-xs text-slate-500">
+            <p class="mt-3 text-xs text-slate-600">
                 {{ str_replace(':email', $order['customer_email'], $messages['order_confirmation_email'] ?? 'A confirmation has been sent to :email.') }}
             </p>
         @endif
@@ -74,7 +74,7 @@
                 <dd class="{{ $metaValueClass }}">
                     {{ $order['payment_status_label'] ?? '' }}
                     @if ($paidAt)
-                        <span class="block text-xs font-normal text-slate-500">{{ $paidAt }}</span>
+                        <span class="block text-xs font-normal text-slate-600">{{ $paidAt }}</span>
                     @endif
                 </dd>
             </div>
@@ -112,7 +112,7 @@
             <section class="overflow-hidden bg-white ring-1 ring-slate-200" aria-labelledby="order-details-heading">
                 <h2 id="order-details-heading" class="border-b border-slate-100 px-5 py-4 text-lg font-bold text-slate-900 sm:px-6">{{ $messages['order_details'] ?? 'Order details' }}</h2>
 
-                <div class="hidden border-b border-slate-100 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400 sm:grid sm:grid-cols-[minmax(0,1fr)_4rem_8rem_8rem] sm:gap-4 sm:px-6">
+                <div class="hidden border-b border-slate-100 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600 sm:grid sm:grid-cols-[minmax(0,1fr)_4rem_8rem_8rem] sm:gap-4 sm:px-6">
                     <span>{{ $messages['item'] ?? 'Item' }}</span>
                     <span class="text-center">{{ $messages['quantity'] ?? 'Quantity' }}</span>
                     <span class="text-right">{{ $messages['price'] ?? 'Price' }}</span>
@@ -125,18 +125,18 @@
                             <div class="min-w-0">
                                 <p class="text-sm font-semibold text-slate-900">{{ $item['name'] ?? '' }}</p>
                                 @if (! empty($item['variant_label']))
-                                    <p class="mt-0.5 text-xs text-slate-500">{{ $item['variant_label'] }}</p>
+                                    <p class="mt-0.5 text-xs text-slate-600">{{ $item['variant_label'] }}</p>
                                 @endif
                                 @if (! empty($item['sku']))
-                                    <p class="mt-0.5 text-xs text-slate-400">{{ $messages['sku'] ?? 'SKU' }}: {{ $item['sku'] }}</p>
+                                    <p class="mt-0.5 text-xs text-slate-600">{{ $messages['sku'] ?? 'SKU' }}: {{ $item['sku'] }}</p>
                                 @endif
                                 <p class="mt-1 text-sm font-semibold text-accent sm:hidden">{{ $item['total_formatted'] ?? '' }}</p>
                             </div>
                             <div class="mt-1 text-sm text-slate-700 sm:mt-0 sm:text-center">
-                                <span class="text-xs text-slate-400 sm:hidden">{{ $messages['quantity'] ?? 'Quantity' }}: </span>{{ (int) ($item['quantity'] ?? 0) }}
+                                <span class="text-xs text-slate-600 sm:hidden">{{ $messages['quantity'] ?? 'Quantity' }}: </span>{{ (int) ($item['quantity'] ?? 0) }}
                             </div>
                             <div class="text-sm text-slate-600 sm:text-right">
-                                <span class="text-xs text-slate-400 sm:hidden">{{ $messages['price'] ?? 'Price' }}: </span>{{ $item['unit_price_formatted'] ?? '' }}
+                                <span class="text-xs text-slate-600 sm:hidden">{{ $messages['price'] ?? 'Price' }}: </span>{{ $item['unit_price_formatted'] ?? '' }}
                             </div>
                             <div class="hidden text-sm font-semibold text-slate-900 sm:block sm:text-right">{{ $item['total_formatted'] ?? '' }}</div>
                         </li>
@@ -145,7 +145,7 @@
 
                 <dl class="space-y-3 border-t border-slate-100 px-5 py-5 text-sm sm:px-6">
                     <div class="flex items-center justify-between gap-4">
-                        <dt class="text-slate-500">{{ $messages['subtotal'] ?? 'Subtotal' }}</dt>
+                        <dt class="text-slate-600">{{ $messages['subtotal'] ?? 'Subtotal' }}</dt>
                         <dd class="font-medium text-slate-900">{{ $order['subtotal_formatted'] ?? '0₫' }}</dd>
                     </div>
 
@@ -163,10 +163,10 @@
 
                     @if ($shippingTotal > 0)
                         <div class="flex items-center justify-between gap-4">
-                            <dt class="text-slate-500">
+                            <dt class="text-slate-600">
                                 {{ $messages['shipping'] ?? 'Shipping' }}
                                 @if (! empty($order['shipping_method']))
-                                    <span class="block text-xs text-slate-400">{{ $order['shipping_method'] }}</span>
+                                    <span class="block text-xs text-slate-600">{{ $order['shipping_method'] }}</span>
                                 @endif
                             </dt>
                             <dd class="font-medium text-slate-900">{{ $order['shipping_total_formatted'] ?? '0₫' }}</dd>
@@ -175,10 +175,10 @@
 
                     @if ($taxTotal > 0)
                         <div class="flex items-start justify-between gap-4">
-                            <dt class="text-slate-500">
+                            <dt class="text-slate-600">
                                 <span>{{ $messages['tax'] ?? 'Tax' }}</span>
                                 @if (count($taxLines) > 0)
-                                    <span class="mt-1 block space-y-0.5 text-xs text-slate-400">
+                                    <span class="mt-1 block space-y-0.5 text-xs text-slate-600">
                                         @foreach ($taxLines as $line)
                                             <span class="block">{{ $line['name'] ?? '' }} ({{ $line['rate'] ?? '' }}%) — {{ $line['amount_formatted'] ?? '' }}</span>
                                         @endforeach
@@ -209,31 +209,31 @@
                 <dl class="mt-4 space-y-3 text-sm">
                     @if (! empty($order['customer_name']))
                         <div>
-                            <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">{{ $messages['customer_name'] ?? 'Full name' }}</dt>
+                            <dt class="text-xs font-medium uppercase tracking-wider text-slate-600">{{ $messages['customer_name'] ?? 'Full name' }}</dt>
                             <dd class="mt-0.5 font-semibold text-slate-900">{{ $order['customer_name'] }}</dd>
                         </div>
                     @endif
                     @if (! empty($order['customer_phone']))
                         <div>
-                            <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">{{ $messages['customer_phone'] ?? 'Phone number' }}</dt>
+                            <dt class="text-xs font-medium uppercase tracking-wider text-slate-600">{{ $messages['customer_phone'] ?? 'Phone number' }}</dt>
                             <dd class="mt-0.5 text-slate-800">{{ $order['customer_phone'] }}</dd>
                         </div>
                     @endif
                     @if (! empty($order['customer_email']))
                         <div>
-                            <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">{{ $messages['customer_email'] ?? 'Email' }}</dt>
+                            <dt class="text-xs font-medium uppercase tracking-wider text-slate-600">{{ $messages['customer_email'] ?? 'Email' }}</dt>
                             <dd class="mt-0.5 break-all text-slate-800">{{ $order['customer_email'] }}</dd>
                         </div>
                     @endif
                     @if (! empty($order['customer_address']))
                         <div>
-                            <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">{{ $messages['customer_address'] ?? 'Address' }}</dt>
+                            <dt class="text-xs font-medium uppercase tracking-wider text-slate-600">{{ $messages['customer_address'] ?? 'Address' }}</dt>
                             <dd class="mt-0.5 text-slate-800">{{ $order['customer_address'] }}</dd>
                         </div>
                     @endif
                     @if (! empty($order['note']))
                         <div class="rounded-lg bg-paper px-3 py-2.5">
-                            <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">{{ $messages['note'] ?? 'Order note' }}</dt>
+                            <dt class="text-xs font-medium uppercase tracking-wider text-slate-600">{{ $messages['note'] ?? 'Order note' }}</dt>
                             <dd class="mt-0.5 whitespace-pre-line text-slate-700">{{ $order['note'] }}</dd>
                         </div>
                     @endif

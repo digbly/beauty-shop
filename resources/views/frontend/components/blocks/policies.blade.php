@@ -16,11 +16,11 @@
                 @if ($custom)
                     <img src="{{ $custom }}" alt="" width="40" height="40" class="h-10 w-10 object-contain">
                 @else
-                    <svg class="h-10 w-10 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $path }}" /></svg>
+                    <svg class="h-10 w-10 shrink-0 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $path }}" /></svg>
                 @endif
                 <span>
                     <span class="block text-sm font-bold uppercase text-ink sm:text-base">{{ $text("policy_title_{$number}") }}</span>
-                    <span class="block text-xs text-slate-500">{{ $text("policy_text_{$number}") }}</span>
+                    <span class="block text-xs text-slate-600">{{ $text("policy_text_{$number}") }}</span>
                 </span>
             </li>
         @endforeach

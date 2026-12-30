@@ -29,7 +29,7 @@
                 </svg>
             </div>
             <h2 class="mt-5 text-xl font-bold text-slate-900">{{ $messages['cart_empty'] ?? 'Your cart is empty.' }}</h2>
-            <p class="mx-auto mt-2 max-w-md text-sm text-slate-500">{{ $messages['cart_empty_description'] ?? 'Explore our products and add your favourites to the cart.' }}</p>
+            <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">{{ $messages['cart_empty_description'] ?? 'Explore our products and add your favourites to the cart.' }}</p>
             <a href="{{ home_url('collections/all', $locale) }}" class="mt-6 inline-flex items-center gap-2 bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark">
                 {{ $messages['continue_shopping'] ?? 'Continue shopping' }}
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -84,7 +84,7 @@
                                             {{ $item['name'] }}
                                         </a>
                                         @if (! empty($item['variant_label']))
-                                            <p class="mt-1 text-xs text-slate-500 sm:text-sm">{{ $item['variant_label'] }}</p>
+                                            <p class="mt-1 text-xs text-slate-600 sm:text-sm">{{ $item['variant_label'] }}</p>
                                         @endif
 
                                         @if (! $inStock)
@@ -106,7 +106,7 @@
                                         <div class="flex flex-wrap items-baseline gap-2 md:flex-col md:items-center md:gap-0">
                                             <span class="text-sm font-medium text-ink">{{ $unitPrice }}</span>
                                             @if (! empty($comparePrice))
-                                                <span class="text-xs text-slate-400 line-through">{{ $comparePrice }}</span>
+                                                <span class="text-xs text-slate-600 line-through">{{ $comparePrice }}</span>
                                             @endif
                                         </div>
 
@@ -144,7 +144,7 @@
                                     <form action="{{ $itemUrl }}" method="post">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" aria-label="{{ $messages['remove'] ?? 'Remove' }} {{ $item['name'] }}" title="{{ $messages['remove'] ?? 'Remove' }}" class="inline-flex h-9 w-9 items-center justify-center text-slate-400 transition hover:bg-sand hover:text-accent">
+                                        <button type="submit" aria-label="{{ $messages['remove'] ?? 'Remove' }} {{ $item['name'] }}" title="{{ $messages['remove'] ?? 'Remove' }}" class="inline-flex h-9 w-9 items-center justify-center text-slate-600 transition hover:bg-sand hover:text-accent">
                                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                                 <path d="M3 6h18" />
                                                 <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
@@ -166,7 +166,7 @@
 
                     <dl class="mt-4 space-y-3 text-sm">
                         <div class="flex items-center justify-between gap-4">
-                            <dt class="text-slate-500">{{ $messages['subtotal'] ?? 'Subtotal' }}</dt>
+                            <dt class="text-slate-600">{{ $messages['subtotal'] ?? 'Subtotal' }}</dt>
                             <dd class="font-medium text-slate-900">{{ $cartSummary['subtotal_formatted'] ?? '0₫' }}</dd>
                         </div>
 
@@ -210,7 +210,7 @@
 
                         <form action="{{ home_url('cart/coupon', $locale) }}" method="post" class="space-y-2">
                             @csrf
-                            <label for="coupon_code" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">{{ $messages['coupon_code'] ?? 'Promo code' }}</label>
+                            <label for="coupon_code" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">{{ $messages['coupon_code'] ?? 'Promo code' }}</label>
                             <div class="flex gap-2">
                                 <input
                                     id="coupon_code"
@@ -218,7 +218,7 @@
                                     name="coupon_code"
                                     value="{{ old('coupon_code', $cartSummary['coupon_code'] ?? '') }}"
                                     placeholder="{{ $messages['coupon_placeholder'] ?? 'Enter promo code' }}"
-                                    class="min-w-0 flex-1 border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                                    class="min-w-0 flex-1 border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-600 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
                                 >
                                 <button type="submit" class="shrink-0 bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-dark">
                                     {{ $messages['apply_coupon'] ?? 'Apply' }}
@@ -243,7 +243,7 @@
                     </a>
                 </section>
 
-                <div class="flex items-center gap-2 bg-white px-4 py-3 text-xs text-slate-500 ring-1 ring-slate-200">
+                <div class="flex items-center gap-2 bg-white px-4 py-3 text-xs text-slate-600 ring-1 ring-slate-200">
                     <svg class="h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
                         <path d="m9 12 2 2 4-4" />

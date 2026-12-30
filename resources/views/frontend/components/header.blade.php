@@ -56,7 +56,7 @@
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.500-3.500" /></svg>
                 </button>
                 @if (Route::has('login'))
-                    <a href="{{ route('login') }}" class="hidden hover:text-brand sm:block" aria-label="{{ $messages['login'] }}">
+                    <a href="{{ home_url('login') }}" class="hidden hover:text-brand sm:block" aria-label="{{ $messages['login'] }}">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6" /></svg>
                     </a>
                 @endif

@@ -24,7 +24,7 @@
                     <h2 class="pr-8 font-serif text-xl uppercase" x-text="item.name"></h2>
                     <p class="mt-3 flex items-baseline gap-3">
                         <span class="text-2xl font-bold text-brand" x-text="item.price"></span>
-                        <s class="text-slate-400" x-show="item.compare" x-text="item.compare"></s>
+                        <s class="text-slate-600" x-show="item.compare" x-text="item.compare"></s>
                     </p>
                     <p class="mt-4 text-sm leading-6 text-slate-600" x-text="item.description"></p>
                     <form x-show="item.variant" action="{{ home_url('cart/items') }}" method="POST" class="mt-6 flex flex-wrap gap-3">
