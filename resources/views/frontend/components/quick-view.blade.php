@@ -2,14 +2,15 @@
     $messages = $messages ?? trans('frontend');
 @endphp
 <div
-    x-data="{ item: null, active: 0, opener: null }"
-    @quick-view.window="opener = document.activeElement; item = $event.detail; active = 0; $nextTick(() => $refs.close.focus())"
-    @keydown.escape.window="item = null; opener?.focus()"
+    x-data="quickViewDialog"
+    @quick-view.window="show($event.detail, $el)"
+    @keydown.escape.window="if (item) close()"
+    @keydown.tab.window="if (item) trapTab($event)"
 >
     <template x-if="item">
-        <div class="fixed inset-0 z-[60] flex items-center justify-center bg-night/60 p-4" @click.self="item = null; opener?.focus()">
-            <div class="relative grid max-h-[90vh] w-full max-w-3xl gap-6 overflow-y-auto bg-white p-5 sm:grid-cols-2 sm:p-7" role="dialog" aria-modal="true" :aria-label="item.name">
-                <button x-init="$el.focus()" x-ref="close" type="button" @click="item = null; opener?.focus()" class="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-white text-2xl leading-none shadow" aria-label="{{ $messages['close'] }}">&times;</button>
+        <div class="fixed inset-0 z-[60] flex items-center justify-center bg-night/60 p-4" @click.self="close()">
+            <div class="relative grid max-h-[90vh] w-full max-w-3xl gap-6 overflow-y-auto bg-white p-5 sm:grid-cols-2 sm:p-7" role="dialog" aria-modal="true" :aria-label="item.name" tabindex="-1">
+                <button data-autofocus x-ref="close" type="button" @click="close()" class="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-white text-2xl leading-none shadow" aria-label="{{ $messages['close'] }}">&times;</button>
                 <div>
                     <img :src="item.images[active]" :alt="item.name" class="aspect-square w-full border border-slate-200 object-cover">
                     <div class="mt-3 flex gap-2" x-show="item.images.length > 1">

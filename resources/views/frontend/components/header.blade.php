@@ -90,6 +90,12 @@
                 @empty
                     <p class="py-3 text-sm">{{ $messages['no_menu_items'] }}</p>
                 @endforelse
+                @if (Route::has('login'))
+                    <a href="{{ home_url('login') }}" class="flex items-center gap-2 border-b border-slate-200 py-3 text-sm font-semibold uppercase text-brand">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6" /></svg>
+                        {{ $messages['login'] }}
+                    </a>
+                @endif
                 @if ($hotline !== '')
                     <a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="block py-3 text-sm font-bold text-brand">{{ \App\Support\StoreContent::text('hotline_label') }}: {{ $hotline }}</a>
                 @endif

@@ -7,9 +7,10 @@
 @endphp
 
 <div
-    x-data="{ open: false }"
-    @open-cart.window="open = true"
-    @keydown.escape.window="open = false"
+    x-data="cartDrawer"
+    @open-cart.window="show($el)"
+    @keydown.escape.window="if (open) close()"
+    @keydown.tab.window="if (open) trapTab($event)"
     class="relative"
     data-cart-drawer
 >
@@ -23,7 +24,7 @@
         x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
-        @click="open = false"
+        @click="close()"
         class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm"
         aria-hidden="true"
     ></div>
@@ -42,6 +43,7 @@
         role="dialog"
         aria-modal="true"
         aria-label="{{ $messages['cart_title'] ?? 'Your cart' }}"
+        tabindex="-1"
     >
         {{-- Header --}}
         <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
@@ -56,7 +58,8 @@
             </h2>
             <button
                 type="button"
-                @click="open = false"
+                @click="close()"
+                data-autofocus
                 class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-accent/30"
                 aria-label="{{ $messages['close'] ?? 'Close' }}"
             >

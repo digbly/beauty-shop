@@ -158,6 +158,8 @@ return [
     'apply_coupon' => 'Áp dụng',
     'discount' => 'Giảm giá',
     'shipping' => 'Vận chuyển',
+    'shipping_rate_standard' => 'Giao hàng tiêu chuẩn',
+    'shipping_rate_free_over' => 'Miễn phí giao hàng (đơn từ $60)',
     'tax' => 'Thuế',
     'total' => 'Tổng cộng',
     'subtotal' => 'Tạm tính',

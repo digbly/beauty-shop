@@ -4,7 +4,7 @@
     $authorName = (string) ($comment['author_name'] ?? '');
     $initial = $authorName !== '' ? mb_strtoupper(mb_substr($authorName, 0, 1)) : '?';
     $createdAt = ! empty($comment['created_at'])
-        ? \Illuminate\Support\Carbon::parse($comment['created_at'])->format('M j, Y, h:i A')
+        ? \Illuminate\Support\Carbon::parse($comment['created_at'])->locale(app()->getLocale())->isoFormat('L, HH:mm')
         : '';
 @endphp
 <li class="space-y-4">

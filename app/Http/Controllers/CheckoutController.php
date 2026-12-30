@@ -202,26 +202,50 @@ class CheckoutController extends FrontendController
 
     /**
      * @param  array<string, mixed>  $summary
-     * @return array<int, array{id: string, name: string, type: string, amount: int, amount_formatted: string}>
+     * @return array<int, array{id: string, name: string, type: string, amount: int, amount_formatted: string, total: int, total_formatted: string}>
      */
     protected function shippingRates(array $summary, ?string $currency = null): array
     {
         $currency ??= $summary['currency'] ?? Currency::base();
         $quantity = max(1, (int) ($summary['count'] ?? 1));
+        $baseTotal = (int) ($summary['total'] ?? 0);
 
         return $this->shipping->ratesFor('VN', null, (int) ($summary['subtotal'] ?? 0), $quantity, $currency)
-            ->map(function ($rate) use ($quantity, $currency): array {
+            ->map(function ($rate) use ($quantity, $currency, $baseTotal): array {
                 $amount = $this->shipping->amountFor($rate, $quantity, $currency);
 
                 return [
                     'id' => $rate->getKey(),
-                    'name' => $rate->name,
+                    'name' => $this->rateLabel($rate->name),
                     'type' => $rate->type,
                     'amount' => $amount,
                     'amount_formatted' => Price::format($amount, $currency),
+                    'total' => $baseTotal + $amount,
+                    'total_formatted' => Price::format($baseTotal + $amount, $currency),
                 ];
             })
             ->values()
             ->all();
+    }
+
+    /**
+     * Translate the demo shipping rate labels while leaving admin-renamed
+     * rates untouched.
+     */
+    protected function rateLabel(string $name): string
+    {
+        $key = match ($name) {
+            'Standard delivery' => 'shipping_rate_standard',
+            'Free delivery (orders over $60)' => 'shipping_rate_free_over',
+            default => null,
+        };
+
+        if ($key === null) {
+            return $name;
+        }
+
+        $line = __('frontend.'.$key);
+
+        return is_string($line) && $line !== 'frontend.'.$key ? $line : $name;
     }
 }

@@ -21,7 +21,23 @@
         $shippingRates = $shippingRates ?? [];
         $defaultCountry = $defaultCountry ?? 'VN';
         $locale = app()->getLocale();
-        $selectedShipping = old('shipping_rate_id', $shippingRates[0]['id'] ?? null);
+        $selectedShipping = (string) old('shipping_rate_id', $shippingRates[0]['id'] ?? '');
+        $selectedRate = null;
+        foreach ($shippingRates as $rate) {
+            if ((string) $rate['id'] === $selectedShipping) {
+                $selectedRate = $rate;
+                break;
+            }
+        }
+        $selectedRate ??= $shippingRates[0] ?? null;
+        $selectedShipping = (string) ($selectedRate['id'] ?? '');
+        $hasShipping = $selectedRate !== null;
+        $shippingState = collect($shippingRates)
+            ->mapWithKeys(fn (array $rate): array => [(string) $rate['id'] => [
+                'amount_formatted' => $rate['amount_formatted'] ?? '',
+                'total_formatted' => $rate['total_formatted'] ?? ($cartSummary['total_formatted'] ?? '0₫'),
+            ]])
+            ->all();
         $selectedPayment = old('payment_method_id', $paymentMethods[0]['id'] ?? null);
         $noPaymentMethods = count($paymentMethods) === 0;
         $inputClass = 'w-full border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-600 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20';
@@ -39,7 +55,7 @@
             </a>
         </section>
     @else
-        <form action="{{ home_url('checkout', $locale) }}" method="post" novalidate>
+        <form action="{{ home_url('checkout', $locale) }}" method="post" novalidate x-data="checkoutSummary({{ \Illuminate\Support\Js::from($selectedShipping) }}, {{ \Illuminate\Support\Js::from($shippingState) }}, {{ \Illuminate\Support\Js::from($cartSummary['total_formatted'] ?? '0₫') }})">
             @csrf
 
             @if ($errors->any())
@@ -161,7 +177,7 @@
                                     @php $rateId = (string) $rate['id']; $checked = (string) $selectedShipping === $rateId; @endphp
                                     <label class="flex cursor-pointer items-center justify-between gap-4 border px-4 py-3 transition {{ $checked ? 'border-accent bg-sand/50' : 'border-slate-200 hover:border-slate-300' }}">
                                         <span class="flex items-start gap-3">
-                                            <input type="radio" name="shipping_rate_id" value="{{ $rateId }}" @checked($checked) class="mt-0.5 h-4 w-4 accent-accent" required>
+                                            <input type="radio" name="shipping_rate_id" value="{{ $rateId }}" @checked($checked) x-model="selectedShipping" class="mt-0.5 h-4 w-4 accent-accent" required>
                                             <span>
                                                 <span class="block text-sm font-semibold text-slate-900">{{ $rate['name'] }}</span>
                                             </span>
@@ -267,9 +283,16 @@
                                 </div>
                             @endif
 
+                            @if ($hasShipping)
+                                <div class="flex items-center justify-between gap-4">
+                                    <dt class="text-slate-600">{{ $messages['shipping'] ?? 'Shipping' }}</dt>
+                                    <dd class="font-medium text-slate-900" x-text="shippingText">{{ $selectedRate['amount_formatted'] ?? '' }}</dd>
+                                </div>
+                            @endif
+
                             <div class="flex items-center justify-between gap-4 border-t border-dashed border-slate-200 pt-3">
                                 <dt class="text-base font-bold text-slate-900">{{ $messages['total'] ?? 'Total' }}</dt>
-                                <dd class="text-lg font-bold text-accent">{{ $cartSummary['total_formatted'] ?? '0₫' }}</dd>
+                                <dd class="text-lg font-bold text-accent" x-text="totalText">{{ $selectedRate['total_formatted'] ?? ($cartSummary['total_formatted'] ?? '0₫') }}</dd>
                             </div>
                         </dl>
 

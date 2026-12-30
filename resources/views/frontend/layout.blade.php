@@ -76,7 +76,7 @@
                 @include('frontend.components.quick-view')
             @endif
             @if ((string) theme_setting('floating_cart') !== '0' && ! request()->routeIs('*cart.*', '*checkout.*', '*orders.*'))
-                <div x-data class="fixed right-0 top-44 z-30">
+                <div x-data class="fixed bottom-6 right-6 z-30 hidden lg:block">
                     <button type="button" @click="$dispatch('open-cart')" class="relative flex h-11 w-14 items-center justify-center bg-brand text-white shadow-lg hover:bg-brand-dark" aria-label="{{ $messages['cart_title'] }} ({{ (int) $cart['count'] }})">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9h14l-1.500 10a2 2 0 0 1-2 1.700h-7a2 2 0 0 1-2-1.700L5 9Zm3 0 3-6m5 6-3-6M3 9h18" /></svg>
                         <span class="absolute right-1 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold">{{ (int) $cart['count'] }}</span>

@@ -463,7 +463,7 @@
                             @foreach ($reviews as $review)
                                 @php
                                     $reviewDate = ! empty($review['created_at'])
-                                        ? \Illuminate\Support\Carbon::parse($review['created_at'])->format('M j, Y')
+                                        ? \Illuminate\Support\Carbon::parse($review['created_at'])->locale(app()->getLocale())->isoFormat('L')
                                         : '';
                                 @endphp
                                 <li class="rounded-lg border border-slate-200/80 p-4">

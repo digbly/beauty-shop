@@ -158,6 +158,8 @@ return [
     'apply_coupon' => 'Apply',
     'discount' => 'Discount',
     'shipping' => 'Shipping',
+    'shipping_rate_standard' => 'Standard delivery',
+    'shipping_rate_free_over' => 'Free delivery (orders over $60)',
     'tax' => 'Tax',
     'total' => 'Total',
     'subtotal' => 'Subtotal',
