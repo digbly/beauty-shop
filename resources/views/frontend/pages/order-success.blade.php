@@ -6,6 +6,7 @@
     @php
         $messages = $messages ?? trans('frontend');
         $order = $order ?? [];
+        $zeroPrice = \App\Support\Price::format(0, $order['currency'] ?? null);
         $items = $order['items'] ?? [];
         $taxLines = $order['tax_lines'] ?? [];
         $locale = app()->getLocale();
@@ -146,7 +147,7 @@
                 <dl class="space-y-3 border-t border-slate-100 px-5 py-5 text-sm sm:px-6">
                     <div class="flex items-center justify-between gap-4">
                         <dt class="text-slate-600">{{ $messages['subtotal'] ?? 'Subtotal' }}</dt>
-                        <dd class="font-medium text-slate-900">{{ $order['subtotal_formatted'] ?? '0₫' }}</dd>
+                        <dd class="font-medium text-slate-900">{{ $order['subtotal_formatted'] ?? $zeroPrice }}</dd>
                     </div>
 
                     @if ($discount > 0)
@@ -157,7 +158,7 @@
                                     <span class="rounded bg-sand px-1.5 py-0.5 font-mono text-xs font-semibold uppercase">{{ $order['coupon_code'] }}</span>
                                 @endif
                             </dt>
-                            <dd class="font-semibold">-{{ $order['discount_formatted'] ?? '0₫' }}</dd>
+                            <dd class="font-semibold">-{{ $order['discount_formatted'] ?? $zeroPrice }}</dd>
                         </div>
                     @endif
 
@@ -169,7 +170,7 @@
                                     <span class="block text-xs text-slate-600">{{ $order['shipping_method'] }}</span>
                                 @endif
                             </dt>
-                            <dd class="font-medium text-slate-900">{{ $order['shipping_total_formatted'] ?? '0₫' }}</dd>
+                            <dd class="font-medium text-slate-900">{{ $order['shipping_total_formatted'] ?? $zeroPrice }}</dd>
                         </div>
                     @endif
 
@@ -185,13 +186,13 @@
                                     </span>
                                 @endif
                             </dt>
-                            <dd class="font-medium text-slate-900">{{ $order['tax_total_formatted'] ?? '0₫' }}</dd>
+                            <dd class="font-medium text-slate-900">{{ $order['tax_total_formatted'] ?? $zeroPrice }}</dd>
                         </div>
                     @endif
 
                     <div class="flex items-center justify-between gap-4 border-t border-dashed border-slate-200 pt-3">
                         <dt class="text-base font-bold text-slate-900">{{ $messages['order_total'] ?? 'Order total' }}</dt>
-                        <dd class="text-lg font-bold text-accent">{{ $order['total_formatted'] ?? '0₫' }}</dd>
+                        <dd class="text-lg font-bold text-accent">{{ $order['total_formatted'] ?? $zeroPrice }}</dd>
                     </div>
                 </dl>
             </section>

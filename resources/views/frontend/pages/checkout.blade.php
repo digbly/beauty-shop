@@ -3,17 +3,14 @@
 @section('title'){{ $heading }}@endsection
 
 @section('breadcrumbs')
-    @include('frontend.components.breadcrumbs', ['title' => __('frontend.checkout_title'), 'crumbs' => [__('frontend.cart') => home_url('cart')]])
-@endsection
-
-@section('breadcrumbs')
-    @include('frontend.components.breadcrumbs', ['title' => $heading, 'crumbs' => [__('frontend.cart') => home_url('cart')]])
+    @include('frontend.components.breadcrumbs', ['title' => $heading, 'crumbs' => [__('frontend.cart') => home_url('cart', app()->getLocale())]])
 @endsection
 
 @section('content')
     @php
         $messages = $messages ?? trans('frontend');
         $cartSummary = $cartSummary ?? ['count' => 0, 'items' => []];
+        $zeroPrice = \App\Support\Price::format(0, $cartSummary['currency'] ?? null);
         $items = $cartSummary['items'] ?? [];
         $count = (int) ($cartSummary['count'] ?? 0);
         $discount = (int) ($cartSummary['discount'] ?? 0);
@@ -35,7 +32,7 @@
         $shippingState = collect($shippingRates)
             ->mapWithKeys(fn (array $rate): array => [(string) $rate['id'] => [
                 'amount_formatted' => $rate['amount_formatted'] ?? '',
-                'total_formatted' => $rate['total_formatted'] ?? ($cartSummary['total_formatted'] ?? '0₫'),
+                'total_formatted' => $rate['total_formatted'] ?? ($cartSummary['total_formatted'] ?? $zeroPrice),
             ]])
             ->all();
         $selectedPayment = old('payment_method_id', $paymentMethods[0]['id'] ?? null);
@@ -55,7 +52,7 @@
             </a>
         </section>
     @else
-        <form action="{{ home_url('checkout', $locale) }}" method="post" novalidate x-data="checkoutSummary({{ \Illuminate\Support\Js::from($selectedShipping) }}, {{ \Illuminate\Support\Js::from($shippingState) }}, {{ \Illuminate\Support\Js::from($cartSummary['total_formatted'] ?? '0₫') }})">
+        <form action="{{ home_url('checkout', $locale) }}" method="post" novalidate x-data="checkoutSummary({{ \Illuminate\Support\Js::from($selectedShipping) }}, {{ \Illuminate\Support\Js::from($shippingState) }}, {{ \Illuminate\Support\Js::from($cartSummary['total_formatted'] ?? $zeroPrice) }})">
             @csrf
 
             @if ($errors->any())
@@ -268,7 +265,7 @@
                         <dl class="mt-4 space-y-3 border-t border-slate-100 pt-4 text-sm">
                             <div class="flex items-center justify-between gap-4">
                                 <dt class="text-slate-600">{{ $messages['subtotal'] ?? 'Subtotal' }}</dt>
-                                <dd class="font-medium text-slate-900">{{ $cartSummary['subtotal_formatted'] ?? '0₫' }}</dd>
+                                <dd class="font-medium text-slate-900">{{ $cartSummary['subtotal_formatted'] ?? $zeroPrice }}</dd>
                             </div>
 
                             @if ($discount > 0)
@@ -279,7 +276,7 @@
                                             <span class="rounded bg-sand px-1.5 py-0.5 font-mono text-xs font-semibold uppercase">{{ $cartSummary['coupon_code'] }}</span>
                                         @endif
                                     </dt>
-                                    <dd class="font-semibold">-{{ $cartSummary['discount_formatted'] ?? '0₫' }}</dd>
+                                    <dd class="font-semibold">-{{ $cartSummary['discount_formatted'] ?? $zeroPrice }}</dd>
                                 </div>
                             @endif
 
@@ -292,7 +289,7 @@
 
                             <div class="flex items-center justify-between gap-4 border-t border-dashed border-slate-200 pt-3">
                                 <dt class="text-base font-bold text-slate-900">{{ $messages['total'] ?? 'Total' }}</dt>
-                                <dd class="text-lg font-bold text-accent" x-text="totalText">{{ $selectedRate['total_formatted'] ?? ($cartSummary['total_formatted'] ?? '0₫') }}</dd>
+                                <dd class="text-lg font-bold text-accent" x-text="totalText">{{ $selectedRate['total_formatted'] ?? ($cartSummary['total_formatted'] ?? $zeroPrice) }}</dd>
                             </div>
                         </dl>
 

@@ -53,6 +53,7 @@ class ProductPresenter
             'url' => $slug ? home_url('products/'.$slug, app()->getLocale()) : '#',
             'description' => $translation?->description,
             'short_description' => $translation?->description,
+            'meta_description' => $translation?->meta_description ?: $translation?->description,
             'brand' => $product->brand,
             'category_name' => $categoryTranslation?->name,
             'category_slug' => $categoryTranslation?->slug,

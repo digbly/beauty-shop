@@ -40,6 +40,8 @@ class CheckoutController extends FrontendController
             'shippingRates' => $this->shippingRates($summary, $currency),
             'defaultCountry' => 'VN',
             'currency' => $currency,
+            'metaDescription' => __('frontend.meta_checkout_description'),
+            'canonical' => home_url('checkout', app()->getLocale()),
         ]);
     }
 

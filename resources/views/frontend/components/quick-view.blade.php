@@ -37,7 +37,7 @@
                     </form>
                     <a x-show="! item.variant && item.inStock" :href="item.url" class="btn-primary mt-6 self-start">{{ $messages['choose_options'] }}</a>
                     <p x-show="! item.inStock" class="mt-6 font-semibold text-accent">{{ $messages['out_of_stock'] }}</p>
-                    <a :href="item.url" class="link-underline mt-5 self-start">{{ $messages['view_details'] }}</a>
+                    <a :href="item.url" class="link-underline mt-5 inline-flex min-h-6 items-center self-start">{{ $messages['view_details'] }}</a>
                 </div>
             </div>
         </div>

@@ -42,7 +42,7 @@
                 <div>
                     <div class="mb-1.5 flex items-center justify-between gap-3">
                         <label for="login-password" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">{{ __('admin_auth.login.passwordLabel') }}</label>
-                        <a href="{{ home_url('forgot-password') }}" class="text-xs font-semibold text-brand hover:underline">{{ __('admin_auth.login.forgotPassword') }}</a>
+                        <a href="{{ home_url('forgot-password') }}" class="inline-flex min-h-6 items-center text-xs font-semibold text-brand hover:underline">{{ __('admin_auth.login.forgotPassword') }}</a>
                     </div>
                     <div class="relative">
                         <input
@@ -77,8 +77,8 @@
 
                 <div>
                     <input type="hidden" name="remember" value="0">
-                    <label for="login-remember" class="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700">
-                        <input id="login-remember" type="checkbox" name="remember" value="1" @checked((string) old('remember', '1') === '1') class="h-4 w-4 accent-brand">
+                    <label for="login-remember" class="inline-flex min-h-6 cursor-pointer items-center gap-2 py-1 text-sm text-slate-700">
+                        <input id="login-remember" type="checkbox" name="remember" value="1" @checked((string) old('remember', '1') === '1') class="h-6 w-6 accent-brand">
                         <span>{{ __('admin_auth.login.rememberMe') }}</span>
                     </label>
                 </div>
@@ -88,7 +88,7 @@
 
             <p class="pt-5 text-center text-sm text-slate-600">
                 {{ __('admin_auth.login.noAccount') }}
-                <a href="{{ home_url('register') }}" class="font-semibold text-brand hover:underline">{{ __('admin_auth.login.createAccount') }}</a>
+                <a href="{{ home_url('register') }}" class="inline-flex min-h-6 items-center font-semibold text-brand hover:underline">{{ __('admin_auth.login.createAccount') }}</a>
             </p>
 
             @if (! empty($providers))

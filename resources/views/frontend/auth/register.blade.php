@@ -114,7 +114,7 @@
 
             <p class="pt-5 text-center text-sm text-slate-600">
                 {{ __('admin_auth.register.hasAccount') }}
-                <a href="{{ home_url('login') }}" class="font-semibold text-brand hover:underline">{{ __('admin_auth.register.signIn') }}</a>
+                <a href="{{ home_url('login') }}" class="inline-flex min-h-6 items-center font-semibold text-brand hover:underline">{{ __('admin_auth.register.signIn') }}</a>
             </p>
         </div>
     </div>

@@ -35,6 +35,10 @@ class PageController extends FrontendController
                 'blocks' => $template->get('blocks') ?? [],
             ] : null,
             'blocks' => $blocks,
+            'metaDescription' => $translation?->description,
+            'canonical' => $translation?->slug
+                ? home_url($translation->slug, app()->getLocale())
+                : request()->url(),
         ]);
     }
 }

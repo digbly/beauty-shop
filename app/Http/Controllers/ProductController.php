@@ -40,9 +40,10 @@ class ProductController extends FrontendController
             ->firstOrFail();
 
         $reviews = $this->reviews->approvedFor($product);
+        $detail = ProductPresenter::detail($product);
 
         return $this->render('frontend.pages.product', [
-            'product' => ProductPresenter::detail($product),
+            'product' => $detail,
             'reviews' => $reviews->map(fn ($review) => [
                 'id' => $review->getKey(),
                 'rating' => (int) $review->rating,
@@ -52,8 +53,10 @@ class ProductController extends FrontendController
                 'created_at' => $review->created_at?->toIso8601String(),
             ])->values()->all(),
             'reviewStatus' => session('review_status'),
-            'heading' => ProductPresenter::card($product)['name'],
+            'heading' => $detail['name'],
             'locale' => app()->getLocale(),
+            'metaDescription' => $detail['meta_description'] ?? $detail['short_description'] ?? null,
+            'canonical' => home_url('products/'.$detail['slug'], app()->getLocale()),
         ]);
     }
 
@@ -111,6 +114,8 @@ class ProductController extends FrontendController
                 'popular' => __('frontend.sort_popular'),
             ],
             'baseUrl' => home_url('collections/all', app()->getLocale()),
+            'metaDescription' => $category['description'] ?? null,
+            'canonical' => $category['url'] ?? request()->url(),
         ]);
     }
 }

@@ -21,6 +21,8 @@ class CartController extends FrontendController
         return $this->render('frontend.pages.cart', [
             'cartSummary' => $this->cart->summary(),
             'heading' => __('frontend.your_cart'),
+            'metaDescription' => __('frontend.meta_cart_description'),
+            'canonical' => home_url('cart', app()->getLocale()),
         ]);
     }
 

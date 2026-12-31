@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\ListsPosts;
 use App\Support\CatalogQuery;
+use App\Support\CategoryPresenter;
 use App\Support\PostPresenter;
 use Digbly\Core\Facades\PageTemplate;
 use Digbly\Core\Models\Pages\Page;
@@ -19,13 +20,18 @@ class HomeController extends FrontendController
     public function index(): View
     {
         $home = Page::home();
+        $homeTranslation = $home?->translate(app()->getLocale()) ?? $home?->translations()->first();
+        $seo = [
+            'metaDescription' => $homeTranslation?->description,
+            'canonical' => home_url(null, app()->getLocale()),
+        ];
 
         if ($home !== null && $home->template !== null) {
             $template = PageTemplate::get($home->template);
             $blocks = app(PageBlockRenderer::class)->payload($home);
 
             if ($template !== null && $blocks !== []) {
-                return $this->render('frontend.pages.home', [
+                return $this->render('frontend.pages.home', array_merge($seo, [
                     'heading' => __('frontend.latest_posts'),
                     'subheading' => __('frontend.latest_posts_subtitle'),
                     'template' => [
@@ -34,7 +40,7 @@ class HomeController extends FrontendController
                         'blocks' => $template->get('blocks') ?? [],
                     ],
                     'blocks' => $blocks,
-                ]);
+                ]));
             }
         }
 
@@ -44,13 +50,13 @@ class HomeController extends FrontendController
             ->through(fn ($post) => PostPresenter::post($post))
             ->toArray();
 
-        return $this->render('frontend.pages.home', [
+        return $this->render('frontend.pages.home', array_merge($seo, [
             'heading' => __('frontend.latest_posts'),
             'subheading' => __('frontend.latest_posts_subtitle'),
             'posts' => $posts,
             'template' => null,
             'blocks' => [],
-        ]);
+        ]));
     }
 
     public function search(Request $request, CatalogQuery $catalog): View
@@ -76,6 +82,9 @@ class HomeController extends FrontendController
             'search' => $search,
             'products' => $products,
             'posts' => $posts,
+            'categories' => array_slice(CategoryPresenter::all(), 0, 6),
+            'metaDescription' => __('frontend.meta_search_description'),
+            'canonical' => home_url('search', app()->getLocale()),
         ]);
     }
 }

@@ -16,6 +16,15 @@
         'error' => 'border-accent bg-white text-accent',
         'warning' => 'border-amber-600 bg-white text-amber-800',
     ];
+    $metaText = trim(strip_tags((string) ($metaDescription ?? '')));
+    if ($metaText === '') {
+        $metaText = trim(strip_tags((string) setting('description', '')));
+    }
+    if ($metaText === '') {
+        $metaText = (string) ($messages['meta_description_default'] ?? $siteName);
+    }
+    $metaText = \Illuminate\Support\Str::limit(trim((string) preg_replace('/\s+/u', ' ', $metaText)), 160);
+    $canonicalUrl = $canonical ?? request()->url();
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -25,6 +34,8 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>@hasSection('title')@yield('title') · {{ $siteName }}@else{{ $siteName }}@endif</title>
+        <meta name="description" content="{{ $metaText }}">
+        <link rel="canonical" href="{{ $canonicalUrl }}">
         <link rel="icon" href="{{ asset('images/beauty-shop/logo.svg') }}" type="image/svg+xml">
 
         {{-- Pages, including 404, must still render before the assets are built. --}}

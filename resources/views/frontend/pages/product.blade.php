@@ -187,11 +187,11 @@
                             'starClass' => 'h-4 w-4',
                         ])
                         <span class="font-semibold text-slate-700">{{ number_format($reviewAvg, 1) }}</span>
-                        <a href="#reviews" class="text-slate-600 transition-colors hover:text-brand">
+                        <a href="#reviews" class="inline-flex min-h-6 items-center text-slate-600 transition-colors hover:text-brand">
                             {{ str_replace(':count', (string) $reviewCount, $messages['reviews_count'] ?? ':count reviews') }}
                         </a>
                     @else
-                        <a href="#reviews" class="text-slate-600 transition-colors hover:text-brand">{{ $messages['no_reviews'] ?? 'No reviews yet.' }}</a>
+                        <a href="#reviews" class="inline-flex min-h-6 items-center text-slate-600 transition-colors hover:text-brand">{{ $messages['no_reviews'] ?? 'No reviews yet.' }}</a>
                     @endif
                 </div>
 
@@ -344,7 +344,7 @@
                             <dt class="w-28 shrink-0 font-semibold text-slate-600">{{ $messages['category_label'] ?? 'Category' }}</dt>
                             <dd class="text-slate-800">
                                 @if (! empty($product['category_url']))
-                                    <a href="{{ $product['category_url'] }}" class="text-brand hover:underline">{{ $product['category_name'] }}</a>
+                                    <a href="{{ $product['category_url'] }}" class="inline-flex min-h-6 items-center text-brand hover:underline">{{ $product['category_name'] }}</a>
                                 @else
                                     {{ $product['category_name'] }}
                                 @endif
@@ -370,9 +370,9 @@
 
         {{-- Description --}}
         <div x-data="{ tab: window.location.hash === '#reviews' ? 'reviews' : 'description' }" @hashchange.window="if (window.location.hash === '#reviews') tab = 'reviews'">
-        <div class="mb-6 flex flex-wrap border-b border-slate-200" role="tablist">
+        <div class="scrollbar-none mb-6 flex overflow-x-auto border-b border-slate-200" role="tablist">
             @foreach (['description' => __('frontend.description'), 'details' => __('frontend.additional_info'), 'reviews' => __('frontend.reviews')] as $tabKey => $tabLabel)
-                <button type="button" role="tab" id="tab-{{ $tabKey }}" aria-controls="panel-{{ $tabKey }}" :aria-selected="(tab === '{{ $tabKey }}').toString()" @click="tab = '{{ $tabKey }}'" class="px-6 py-3 text-sm font-medium" :class="tab === '{{ $tabKey }}' ? 'bg-teal text-white' : 'text-slate-600 hover:text-accent'">{{ $tabLabel }}</button>
+                <button type="button" role="tab" id="tab-{{ $tabKey }}" aria-controls="panel-{{ $tabKey }}" :aria-selected="(tab === '{{ $tabKey }}').toString()" @click="tab = '{{ $tabKey }}'" class="shrink-0 whitespace-nowrap px-3 py-3 text-xs font-medium sm:px-6 sm:text-sm" :class="tab === '{{ $tabKey }}' ? 'bg-teal text-white' : 'text-slate-600 hover:text-accent'">{{ $tabLabel }}</button>
             @endforeach
         </div>
 

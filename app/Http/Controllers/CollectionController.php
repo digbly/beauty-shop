@@ -60,6 +60,8 @@ class CollectionController extends FrontendController
                 'popular' => __('frontend.sort_popular'),
             ],
             'baseUrl' => $card['url'],
+            'metaDescription' => $card['description'],
+            'canonical' => $card['url'],
         ]);
     }
 

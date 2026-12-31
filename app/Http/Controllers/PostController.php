@@ -33,10 +33,14 @@ class PostController extends FrontendController
             ->through(fn ($comment) => PostPresenter::comment($comment))
             ->toArray();
 
+        $postData = PostPresenter::post($post, true);
+
         return $this->render('frontend.pages.post', [
-            'post' => PostPresenter::post($post, true),
+            'post' => $postData,
             'comments' => $comments,
             'commentStatus' => session('comment_status'),
+            'metaDescription' => $postData['description'],
+            'canonical' => $postData['url'] ?? request()->url(),
         ]);
     }
 }

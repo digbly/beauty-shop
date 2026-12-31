@@ -7,11 +7,12 @@
     // in-page anchor; anything else (absolute, protocol-relative, mailto:, tel:)
     // leaves the site and uses a plain anchor.
     $isInternal = is_string($url) && $url !== '' && (str_starts_with($url, '/') || str_starts_with($url, '#'));
+    $linkAttrs = $linkAttrs ?? [];
 @endphp
 @if (! is_string($url) || $url === '')
     <span class="{{ $class }}">{{ $label }}</span>
 @elseif ($isInternal)
-    <a href="{{ $url }}"@if ($target) target="{{ $target }}"@endif class="{{ $class }}">{{ $label }}</a>
+    <a href="{{ $url }}"@if ($target) target="{{ $target }}"@endif @foreach ($linkAttrs as $attribute => $value) {{ $attribute }}="{{ $value }}" @endforeach class="{{ $class }}">{{ $label }}</a>
 @else
-    <a href="{{ $url }}" target="{{ $target ?? '_blank' }}" rel="noreferrer" class="{{ $class }}">{{ $label }}</a>
+    <a href="{{ $url }}" target="{{ $target ?? '_blank' }}" rel="noreferrer" @foreach ($linkAttrs as $attribute => $value) {{ $attribute }}="{{ $value }}" @endforeach class="{{ $class }}">{{ $label }}</a>
 @endif

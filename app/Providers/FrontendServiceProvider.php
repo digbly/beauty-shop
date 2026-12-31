@@ -20,6 +20,7 @@ use Digbly\Core\Facades\NavMenu;
 use Digbly\Core\Facades\PageBlock;
 use Digbly\Core\Facades\PageTemplate;
 use Digbly\Core\Facades\Sidebar;
+use Digbly\Core\Facades\Sitemap;
 use Digbly\Core\Facades\ThemeSetting;
 use Digbly\Core\Facades\Widget;
 use Digbly\Core\Models\Pages\PageBlock as PageBlockModel;
@@ -30,8 +31,10 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\ServiceProvider;
 use Modules\Ecommerce\Models\Category;
+use Modules\Ecommerce\Models\CategoryTranslation;
 use Modules\Ecommerce\Models\PaymentMethod;
 use Modules\Ecommerce\Models\Product;
+use Modules\Ecommerce\Models\ProductTranslation;
 
 class FrontendServiceProvider extends ServiceProvider
 {
@@ -64,6 +67,16 @@ class FrontendServiceProvider extends ServiceProvider
         $this->registerCustomizePanels();
         $this->registerViewComposer();
         $this->registerPartialComposers();
+        $this->registerSitemaps();
+    }
+
+    /**
+     * Add the storefront catalogue to the core sitemap index.
+     */
+    protected function registerSitemaps(): void
+    {
+        Sitemap::register('products', ProductTranslation::class);
+        Sitemap::register('product-categories', CategoryTranslation::class);
     }
 
     /**

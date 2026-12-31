@@ -8,7 +8,7 @@
 @endphp
 <div x-data="{ open: {{ $active ? 'true' : 'false' }} }" class="mb-10">
     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
-        <button type="button" class="inline-flex items-center gap-2 text-sm font-semibold" @click="open = !open" :aria-expanded="open.toString()" aria-controls="product-filters-panel">
+        <button type="button" class="inline-flex min-h-6 items-center gap-2 text-sm font-semibold" @click="open = !open" :aria-expanded="open.toString()" aria-controls="product-filters-panel">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" /></svg>
             {{ __('frontend.filter_products') }}
         </button>
@@ -55,7 +55,7 @@
                 </select>
             </div>
         @endif
-        <fieldset>
+        <fieldset class="sm:col-span-2">
             <legend class="{{ $label }}">{{ __('frontend.price_range') }}</legend>
             <div class="grid grid-cols-2 gap-2">
                 <input type="number" name="min_price" min="0" value="{{ $filters['min_price'] ?? '' }}" placeholder="{{ __('frontend.min_price') }}" aria-label="{{ __('frontend.min_price') }}" class="{{ $field }}">

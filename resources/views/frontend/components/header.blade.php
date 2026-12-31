@@ -16,7 +16,7 @@
 
     <header class="sticky top-0 z-40 bg-white shadow-[0_2px_6px_rgba(0,0,0,0.08)]">
         <div class="container-page flex min-h-[4.5rem] items-center justify-between gap-3 lg:min-h-[5rem]">
-            <button type="button" class="lg:hidden" @click="menu = ! menu" :aria-expanded="menu.toString()" aria-controls="mobile-menu" aria-label="{{ $messages['toggle_menu'] }}">
+            <button type="button" class="flex h-10 w-10 items-center justify-center lg:hidden" @click="menu = ! menu" :aria-expanded="menu.toString()" aria-controls="mobile-menu" aria-label="{{ $messages['toggle_menu'] }}">
                 <svg class="h-6 w-6 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
             </button>
 
@@ -33,10 +33,20 @@
                 <nav class="hidden items-center gap-10 lg:flex" aria-label="{{ $messages['nav_primary'] }}">
                     @foreach ($navMenu as $item)
                         @if (! empty($item['children']))
+                            @php $dropdownId = 'primary-nav-submenu-'.$loop->index; @endphp
                             <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @focusin="open = true" @focusout="if (! $el.contains($event.relatedTarget)) open = false" @keydown.escape="open = false">
-                                @include('frontend.components.nav-link', ['item' => $item, 'class' => $navLink])
+                                @include('frontend.components.nav-link', [
+                                    'item' => $item,
+                                    'class' => $navLink,
+                                    'linkAttrs' => [
+                                        'aria-haspopup' => 'true',
+                                        'aria-controls' => $dropdownId,
+                                        'aria-expanded' => 'false',
+                                        ':aria-expanded' => 'open.toString()',
+                                    ],
+                                ])
                                 <span class="text-[10px]" aria-hidden="true">&#9662;</span>
-                                <div x-show="open" x-cloak class="absolute left-0 top-full z-50 min-w-56 border-t-2 border-brand bg-white px-5 py-3 shadow-xl">
+                                <div id="{{ $dropdownId }}" x-show="open" x-cloak class="absolute left-0 top-full z-50 min-w-56 border-t-2 border-brand bg-white px-5 py-3 shadow-xl">
                                     @include('frontend.components.nav-dropdown-items', ['items' => $item['children'], 'class' => $dropLink])
                                 </div>
                             </div>
@@ -47,20 +57,20 @@
                 </nav>
 
                 @if ($hotline !== '')
-                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="hidden whitespace-nowrap text-sm font-bold uppercase text-brand xl:block">{{ \App\Support\StoreContent::text('hotline_label') }}: {{ $hotline }}</a>
+                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="hidden min-h-6 items-center whitespace-nowrap text-sm font-bold uppercase text-brand xl:inline-flex">{{ \App\Support\StoreContent::text('hotline_label') }}: {{ $hotline }}</a>
                 @endif
 
                 <div class="hidden sm:block">@include('frontend.components.language-switcher')</div>
 
-                <button type="button" class="hover:text-brand" @click="search = ! search; if (search) $nextTick(() => $refs.query.focus())" :aria-expanded="search.toString()" aria-controls="header-search-panel" aria-label="{{ $messages['search'] }}">
+                <button type="button" class="flex h-10 w-10 items-center justify-center hover:text-brand" @click="search = ! search; if (search) $nextTick(() => $refs.query.focus())" :aria-expanded="search.toString()" aria-controls="header-search-panel" aria-label="{{ $messages['search'] }}">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.500-3.500" /></svg>
                 </button>
                 @if (Route::has('login'))
-                    <a href="{{ home_url('login') }}" class="hidden hover:text-brand sm:block" aria-label="{{ $messages['login'] }}">
+                    <a href="{{ home_url('login') }}" class="hidden h-10 w-10 items-center justify-center hover:text-brand sm:flex" aria-label="{{ $messages['login'] }}">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6" /></svg>
                     </a>
                 @endif
-                <button type="button" @click="$dispatch('open-cart')" class="flex items-center gap-2 text-sm uppercase hover:text-brand" aria-label="{{ $messages['cart_title'] }} ({{ $cartCount }})">
+                <button type="button" @click="$dispatch('open-cart')" class="flex min-h-10 items-center gap-2 text-sm uppercase hover:text-brand" aria-label="{{ $messages['cart_title'] }} ({{ $cartCount }})">
                     <span class="relative">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $basket }}" /></svg>
                         <span class="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-white">{{ $cartCount }}</span>

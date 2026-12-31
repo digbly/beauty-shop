@@ -35,9 +35,11 @@
             </div>
         @endforeach
     </div>
-    <div class="absolute inset-x-0 bottom-12 flex justify-center gap-2">
+    <div class="absolute inset-x-0 bottom-10 flex justify-center gap-1">
         @foreach ($slides as $index => $slide)
-            <button type="button" @click="active = {{ $index }}" class="h-2.5 w-2.5 rounded-full border border-brand" :class="active === {{ $index }} ? 'bg-brand' : 'bg-white'" aria-label="{{ __('frontend.slide_number', ['number' => $index + 1]) }}" :aria-current="(active === {{ $index }}).toString()"></button>
+            <button type="button" @click="active = {{ $index }}" class="flex h-6 w-6 items-center justify-center rounded-full" aria-label="{{ __('frontend.slide_number', ['number' => $index + 1]) }}" :aria-current="(active === {{ $index }}).toString()">
+                <span class="h-2.5 w-2.5 rounded-full border border-brand" :class="active === {{ $index }} ? 'bg-brand' : 'bg-white'" aria-hidden="true"></span>
+            </button>
         @endforeach
     </div>
 </section>

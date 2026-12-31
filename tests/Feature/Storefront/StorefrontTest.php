@@ -323,7 +323,13 @@ class StorefrontTest extends TestCase
         $this->get('/vi/products/vi-tv')
             ->assertOk()
             ->assertViewIs('frontend.pages.product')
-            ->assertSee('Tivi tiếng Việt');
+            ->assertSee('Tivi tiếng Việt')
+            ->assertSee('1.000,00 $')
+            ->assertDontSee('₫');
+
+        $this->get('/vi/products/en-tv')
+            ->assertOk()
+            ->assertSee('<link rel="canonical" href="'.url('/vi/products/vi-tv').'">', false);
     }
 
     public function test_prefix_mode_serves_vietnamese_auth_pages_and_localizes_account_links(): void
@@ -368,5 +374,66 @@ class StorefrontTest extends TestCase
             ->assertDontSee('href="'.url('/vi/login').'"', false);
 
         $this->get('/login')->assertOk();
+    }
+
+    public function test_pages_emit_meta_description_and_canonical_url(): void
+    {
+        $this->makeProduct('sony-tv', 19000, 22000, 10);
+
+        $this->get('/products/sony-tv')
+            ->assertOk()
+            ->assertSee('<meta name="description" content="A great television.">', false)
+            ->assertSee('<link rel="canonical" href="'.url('/products/sony-tv').'">', false);
+
+        $this->get('/collections/all')
+            ->assertOk()
+            ->assertSee('<meta name="description"', false)
+            ->assertSee('<link rel="canonical" href="'.url('/collections/all').'">', false);
+    }
+
+    public function test_empty_search_page_offers_recovery_actions(): void
+    {
+        $this->makeCategory('tvs', 'TVs');
+
+        $this->get('/search?q=zzzznotfound')
+            ->assertOk()
+            ->assertViewIs('frontend.pages.search')
+            ->assertSee('Nothing matched your search.')
+            ->assertSee('Browse all products')
+            ->assertSee('Clear search')
+            ->assertSee('Popular categories')
+            ->assertSee('href="'.url('/collections/all').'"', false)
+            ->assertSee('href="'.url('/search').'"', false)
+            ->assertSee('href="'.url('/collections/tvs').'"', false);
+    }
+
+    public function test_sitemap_index_includes_storefront_providers_and_locale_endpoint(): void
+    {
+        [$product] = $this->makeProduct('sony-tv', 19000, 22000, 10);
+        $category = $this->makeCategory('tvs', 'TVs');
+        $product->categories()->sync([$category->id]);
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertSee('sitemap/products/page-1.xml', false)
+            ->assertSee('sitemap/product-categories/page-1.xml', false);
+
+        $this->get('/sitemap/products/page-1.xml')
+            ->assertOk()
+            ->assertSee(url('/products/sony-tv'), false);
+
+        $this->get('/sitemap/product-categories/page-1.xml')
+            ->assertOk()
+            ->assertSee(url('/collections/tvs'), false);
+
+        Setting::set('multiple_language', 'prefix');
+
+        $this->get('/vi/sitemap.xml')
+            ->assertOk()
+            ->assertSee('<sitemapindex', false);
+
+        $this->get('/vi/sitemap/products/page-1.xml')
+            ->assertOk()
+            ->assertSee(url('/products/sony-tv'), false);
     }
 }

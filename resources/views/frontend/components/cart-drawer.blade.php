@@ -4,6 +4,7 @@
     $items = $cart['items'] ?? [];
     $count = (int) ($cart['count'] ?? 0);
     $locale = app()->getLocale();
+    $zeroPrice = \App\Support\Price::format(0, $cart['currency'] ?? null);
 @endphp
 
 <div
@@ -129,11 +130,11 @@
                 <dl class="space-y-2 text-sm">
                     <div class="flex items-center justify-between gap-4">
                         <dt class="text-slate-600">{{ $messages['subtotal'] ?? 'Subtotal' }}</dt>
-                        <dd class="font-medium text-slate-900">{{ $cart['subtotal_formatted'] ?? '0₫' }}</dd>
+                        <dd class="font-medium text-slate-900">{{ $cart['subtotal_formatted'] ?? $zeroPrice }}</dd>
                     </div>
                     <div class="flex items-center justify-between gap-4 border-t border-dashed border-slate-200 pt-2">
                         <dt class="text-base font-bold text-slate-900">{{ $messages['total'] ?? 'Total' }}</dt>
-                        <dd class="text-base font-bold text-accent">{{ $cart['total_formatted'] ?? '0₫' }}</dd>
+                        <dd class="text-base font-bold text-accent">{{ $cart['total_formatted'] ?? $zeroPrice }}</dd>
                     </div>
                 </dl>
 

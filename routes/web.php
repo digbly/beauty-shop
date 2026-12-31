@@ -13,6 +13,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
+use Digbly\Core\Admin\Http\Controllers\Web\SitemapController;
 use Digbly\Core\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 
@@ -91,6 +92,26 @@ $authRoutes = function (): void {
             ->name('password.email');
     });
 };
+
+// Locale-prefixed sitemap endpoints mirroring the core routes. The unprefixed
+// sitemap.xml is registered by the core; without these, /vi/sitemap.xml falls
+// through to the page catch-all and returns 404.
+$sitemapRoutes = function (): void {
+    Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap.xml');
+    Route::get('/sitemap/{page}.xml', [SitemapController::class, 'pages'])
+        ->name('sitemap.pages')
+        ->where('page', '[a-z0-9\-]+');
+    Route::get('/sitemap/{provider}/page-{page}.xml', [SitemapController::class, 'provider'])
+        ->name('sitemap.provider')
+        ->where('provider', '[a-z0-9\-]+')
+        ->where('page', '[0-9]+');
+};
+
+Route::prefix('{locale}')
+    ->where(['locale' => '[A-Za-z]{2,3}([_-][A-Za-z]{2,4})?'])
+    ->middleware(SetLocale::class)
+    ->name('frontend.locale.')
+    ->group($sitemapRoutes);
 
 // Locale-prefixed storefront auth screens and their form posts.
 Route::prefix('{locale}')

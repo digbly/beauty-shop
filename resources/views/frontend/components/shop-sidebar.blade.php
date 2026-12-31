@@ -8,9 +8,9 @@
         <span class="{{ $rule }}" aria-hidden="true"></span>
         <ul class="mt-4 space-y-2.5 text-sm">
             @foreach ($sidebarRooms ?? [] as $category)
-                <li><a href="{{ $category['url'] }}" class="flex gap-3 hover:text-brand"><span aria-hidden="true">&rsaquo;</span>{{ $category['name'] }}</a></li>
+                <li><a href="{{ $category['url'] }}" class="flex min-h-6 items-center gap-3 py-0.5 hover:text-brand"><span aria-hidden="true">&rsaquo;</span>{{ $category['name'] }}</a></li>
             @endforeach
-            <li><a href="{{ home_url('collections/all') }}" class="flex gap-3 hover:text-brand"><span aria-hidden="true">&rsaquo;</span>{{ __('frontend.all_products') }}</a></li>
+            <li><a href="{{ home_url('collections/all') }}" class="flex min-h-6 items-center gap-3 py-0.5 hover:text-brand"><span aria-hidden="true">&rsaquo;</span>{{ __('frontend.all_products') }}</a></li>
         </ul>
     </nav>
 

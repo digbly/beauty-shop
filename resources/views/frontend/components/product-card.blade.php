@@ -57,7 +57,7 @@
         @endif
     </div>
 
-    <h3 class="mt-3 truncate px-1 text-sm text-slate-600"><a href="{{ $productUrl }}" class="hover:text-brand" title="{{ $productName }}">{{ $productName }}</a></h3>
+    <h3 class="mt-3 px-1 text-sm text-slate-600"><a href="{{ $productUrl }}" class="block truncate py-0.5 hover:text-brand" title="{{ $productName }}">{{ $productName }}</a></h3>
     <p class="mt-1.5 flex flex-wrap items-baseline justify-center gap-x-2 text-sm">
         @if (! empty($product['compare_price_formatted']))
             <s class="text-slate-600">{{ $product['compare_price_formatted'] }}</s>

@@ -15,6 +15,7 @@
         $discount = (int) ($cartSummary['discount'] ?? 0);
         $locale = app()->getLocale();
         $cartUrl = home_url('cart', $locale);
+        $zeroPrice = \App\Support\Price::format(0, $cartSummary['currency'] ?? null);
     @endphp
 
     @include('frontend.components.title', ['title' => $heading, 'tag' => 'h1', 'subtitle' => trans_choice('frontend.items_count', $count, ['count' => $count])])
@@ -167,7 +168,7 @@
                     <dl class="mt-4 space-y-3 text-sm">
                         <div class="flex items-center justify-between gap-4">
                             <dt class="text-slate-600">{{ $messages['subtotal'] ?? 'Subtotal' }}</dt>
-                            <dd class="font-medium text-slate-900">{{ $cartSummary['subtotal_formatted'] ?? '0₫' }}</dd>
+                            <dd class="font-medium text-slate-900">{{ $cartSummary['subtotal_formatted'] ?? $zeroPrice }}</dd>
                         </div>
 
                         @if ($discount > 0)
@@ -178,13 +179,13 @@
                                         <span class="rounded bg-sand px-1.5 py-0.5 font-mono text-xs font-semibold uppercase">{{ $cartSummary['coupon_code'] }}</span>
                                     @endif
                                 </dt>
-                                <dd class="font-semibold">-{{ $cartSummary['discount_formatted'] ?? '0₫' }}</dd>
+                                <dd class="font-semibold">-{{ $cartSummary['discount_formatted'] ?? $zeroPrice }}</dd>
                             </div>
                         @endif
 
                         <div class="flex items-center justify-between gap-4 border-t border-dashed border-slate-200 pt-3">
                             <dt class="text-base font-bold text-slate-900">{{ $messages['total'] ?? 'Total' }}</dt>
-                            <dd class="text-lg font-bold text-accent">{{ $cartSummary['total_formatted'] ?? '0₫' }}</dd>
+                            <dd class="text-lg font-bold text-accent">{{ $cartSummary['total_formatted'] ?? $zeroPrice }}</dd>
                         </div>
                     </dl>
 

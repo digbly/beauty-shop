@@ -27,20 +27,20 @@
                 @if ($hotline !== '')
                     <p class="flex gap-3">
                         <svg class="{{ $icon }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200 5.600 1.400V21A18 18 0 0 1 3 3h4.400l1.400 5.600-2.200 2.200Z" /></svg>
-                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="hover:text-brand">{{ $hotline }}</a>
+                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="inline-flex min-h-6 items-center hover:text-brand">{{ $hotline }}</a>
                     </p>
                 @endif
                 @if ($email !== '')
                     <p class="flex gap-3">
                         <svg class="{{ $icon }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5h20v14H2V5Zm10 7.500L20 7H4l8 5.500Z" /></svg>
-                        <a href="mailto:{{ $email }}" class="font-bold text-brand">{{ $email }}</a>
+                        <a href="mailto:{{ $email }}" class="inline-flex min-h-6 items-center font-bold text-brand">{{ $email }}</a>
                     </p>
                 @endif
             </address>
             @if ($links !== [])
                 <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2">
                     @foreach ($links as $item)
-                        <li>@include('frontend.components.nav-link', ['item' => $item, 'class' => 'hover:text-brand'])</li>
+                        <li>@include('frontend.components.nav-link', ['item' => $item, 'class' => 'inline-flex min-h-6 items-center hover:text-brand'])</li>
                     @endforeach
                 </ul>
             @endif

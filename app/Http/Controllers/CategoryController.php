@@ -28,12 +28,15 @@ class CategoryController extends FrontendController
             ->toArray();
 
         $translation = $category->resolvedTranslation();
+        $categoryData = PostPresenter::category($category);
 
         return $this->render('frontend.pages.category', [
-            'category' => PostPresenter::category($category),
+            'category' => $categoryData,
             'posts' => $posts,
             'heading' => $translation?->name ?? $category->getKey(),
             'subheading' => $translation?->description,
+            'metaDescription' => $translation?->description ?? $categoryData['description'],
+            'canonical' => $categoryData['url'] ?? request()->url(),
         ]);
     }
 }

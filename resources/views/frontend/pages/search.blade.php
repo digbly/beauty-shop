@@ -42,7 +42,31 @@
         </section>
     @endif
 
-    @if ($search !== '' && $productItems === [] && $postItems === [])
-        <p class="py-10 text-center text-slate-600">{{ __('frontend.no_results') }}</p>
+    @if ($productItems === [] && $postItems === [])
+        @php
+            $categories = $categories ?? [];
+            $locale = app()->getLocale();
+        @endphp
+        <section class="mx-auto max-w-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+            <p class="text-base font-medium text-slate-700" role="status">{{ $search !== '' ? __('frontend.no_results') : __('frontend.search_products') }}</p>
+            <div class="mt-6 flex flex-wrap justify-center gap-3">
+                <a href="{{ home_url('collections/all', $locale) }}" class="btn-primary">{{ __('frontend.browse_all_products') }}</a>
+                @if ($search !== '')
+                    <a href="{{ home_url('search', $locale) }}" class="btn-outline">{{ __('frontend.clear_search') }}</a>
+                @endif
+            </div>
+            @if (! empty($categories))
+                <div class="mt-8 border-t border-slate-100 pt-6 text-left">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-600">{{ __('frontend.popular_categories') }}</p>
+                    <ul class="mt-3 flex flex-wrap gap-2">
+                        @foreach ($categories as $category)
+                            <li>
+                                <a href="{{ $category['url'] }}" class="inline-flex min-h-6 items-center border border-slate-200 px-3 py-1.5 text-sm text-slate-700 transition-colors hover:border-brand hover:text-brand">{{ $category['name'] }}</a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+        </section>
     @endif
 @endsection
